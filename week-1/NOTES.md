@@ -9,8 +9,8 @@ The CKB blockchain adopts the **Cell Model**. If you're familiar with Bitcoin, i
 ```
 Cell: {
   capacity: HexString; // shannon
-  lock: Script; // who can spend the UTxO
-  type: Script; // how to spend the UTxO (optional)
+  lock: Script; // validates who can spend the UTxO
+  type: Script; // validates how the UTxO can be spent (optional)
   data: HexString; // bytes
 }
 ```
@@ -81,10 +81,24 @@ The structure of a Script:
 
 ```
 Script: {
-  code_hash: H256; // identifies the Script code
+  code_hash: H256; // identifies which onchain program to run
   hash_type: ScriptHashType; // data | data1 | data2 | type
   args: JsonBytes; // parameters passed to the Script, used to customize behavior
 }
 ```
 
 The combination of `code_hash` and `hash_type` tells CKB how to locate the Script code.
+
+Some common built-in scripts:
+
+- **SECP256K1-BLAKE160** (Lock Script)
+  The default ownership script. Verifies a SECP256K1 signature against a Blake-160 hash of the signer's public key. Used by virtually all standard CKB addresses. The `args` field contains the 20-byte pubkey hash.
+
+- **SECP256K1-BLAKE160-MULTISIG** (Lock Script)
+  An M-of-N multisignature lock script. Requires M signatures from a set of N authorized public keys to spend a cell. The `args` field encodes the multisig configuration: a reserved byte, require_first_n count, threshold (M), total pubkey count (N), followed by the Blake-160 hashes of all N pubkeys. Also supports time-locked spending via the transaction's `since` field.
+
+- **Nervos DAO** (Type Script)
+  CKB's built-in savings mechanism. Users deposit CKB into cells with the Nervos DAO type script and earn interest from CKB's secondary issuance. The type script validates the deposit and withdrawal state machine: deposits must have specific data, withdrawals must wait a minimum lock period, and interest calculations must be correct.
+
+- **xUDT** (Type Script)
+  The extensible User Defined Token standard. Validates that token amounts are conserved across transactions (inputs >= outputs, unless the minter is involved). The `args` field identifies the token issuer, and extension scripts can add custom logic like whitelists, blacklists, or transfer restrictions.
