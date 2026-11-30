@@ -43,7 +43,7 @@
 3. I faced another error when doing the CKB Academy lesson 2: CKB basic practical operation also when trying to send a transaction.
    - the error: [here](./blockers/3.md)
 
-4. I faced difficulties setting up the Rust environmet for compiling smart contracts.
+4. I faced difficulties setting up the Rust environment for compiling smart contracts.
 
 ## Solutions
 
