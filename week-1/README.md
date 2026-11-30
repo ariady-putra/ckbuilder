@@ -43,6 +43,8 @@
 3. I faced another error when doing the CKB Academy lesson 2: CKB basic practical operation also when trying to send a transaction.
    - the error: [here](./blockers/3.md)
 
+4. I faced difficulties setting up the Rust environmet for compiling smart contracts.
+
 ## Solutions
 
 1. Make sure local devnet is running. And since I'm using `pnpm`, set `allowBuilds.esbuild` to `true` in [`pnpm-workspace.yaml`](./hello-world/pnpm-workspace.yaml), delete the `node_modules` directory, re-run `pnpm` install and build. And then finally, the contract should be able to be deployed and tested.
@@ -50,6 +52,8 @@
 2. Since I was using Coinbase Wallet, instead of Metamask, I needed to disable all other Ethereum wallets except for Metamask.
 
 3. The error indicates that I put too small capacity, so I just copied the minimum CKB value (0x177825f00) and pasted it on to the Transaction Information JSON field as the output capacity.
+
+4. Set Cargo target, linker, and flags (here: [.cargo/config.toml](./first-script/.cargo/config.toml)) troubleshoot the rest of the problems with an AI.
 
 ## Tangential Topics
 
