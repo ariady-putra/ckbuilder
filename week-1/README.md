@@ -26,12 +26,11 @@
 4. Read ["Intro to Script"](https://docs.nervos.org/docs/script/intro-to-script)
    - read ["Data Hash vs. Type Hash"](https://docs.nervos.org/docs/tech-explanation/data-type-diff)
 
-5. Learned [Phase 2: Scripts & Smart Contracts](https://website-sooty-chi-72.vercel.app/lessons)
-   - Lesson 7: Script Basics: Lock & Type: [updated deprecated code and legacy address](./07-script-basics/)
+5. Learned ["Phase 2: Scripts & Smart Contracts"](https://website-sooty-chi-72.vercel.app/lessons)
+   - Lesson 7: Script Basics: Lock & Type: [updated deprecated code and legacy address format](./07-script-basics/)
 
-6. TODO:
-   - [Learning CKB - 24 lessons across 5 phases](https://website-sooty-chi-72.vercel.app/lessons) by Jnr.bit
-   - [Learn CKB in 45 mins](https://github.com/truthixify/learn-ckb-in-45-minutes) by truthixify
+6. Learned ["CKB in 45 mins"](https://github.com/truthixify/learn-ckb-in-45-minutes)
+   - first script: [here](./first-script/)
 
 ## Blockers
 

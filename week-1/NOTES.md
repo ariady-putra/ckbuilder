@@ -71,6 +71,8 @@ Differences between NC-MAX and Bitcoin's Nakamoto Consensus:
 
 CKB holders may stake their tokens in [Nervos DAO](https://docs.nervos.org/docs/assets-token-standards/economics#nervos-dao). CKB locked in Cells (state rent) [cannot be placed in Nervos DAO](https://docs.nervos.org/docs/assets-token-standards/economics#state-rent).
 
+Nervos DAO's lock period is 180 epochs (about 30 days), is it consistent regardless of network conditions because an epoch in Nervos CKB is set about 4 hours of real time, regardless of hash rate changes (source: https://github.com/truthixify/learn-ckb-in-45-minutes/blob/main/notes/08-since-field.md#why-the-dao-uses-epoch-based-locks).
+
 ## Script
 
 A script in Nervos CKB is a binary executable on the CKB-VM. CKB-VM is a crypto agnostic virtual machine, a RISC-V instruction set based VM for executing both onchain and offchain code.

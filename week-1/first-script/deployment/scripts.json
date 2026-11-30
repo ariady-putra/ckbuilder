@@ -1,0 +1,21 @@
+{
+  "devnet": {
+    "password-lock": {
+      "codeHash": "0x624990a08a64c62ae99b8ddb297dd1a244c715c6731c7c50f439464398ce4a88",
+      "hashType": "data2",
+      "cellDeps": [
+        {
+          "cellDep": {
+            "outPoint": {
+              "txHash": "0xef09b4ea4eabea966b5febf2d701dcda83c15ad21de051b3257b6c03eb7c0fc3",
+              "index": 0
+            },
+            "depType": "code"
+          }
+        }
+      ]
+    }
+  },
+  "testnet": {},
+  "mainnet": {}
+}
