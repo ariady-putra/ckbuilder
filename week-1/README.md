@@ -53,7 +53,7 @@
 
 3. The error indicates that I put too small capacity, so I just copied the minimum CKB value (0x177825f00) and pasted it on to the Transaction Information JSON field as the output capacity.
 
-4. Set Cargo target, linker, and flags (here: [.cargo/config.toml](./first-script/.cargo/config.toml)) troubleshoot the rest of the problems with an AI.
+4. Set Cargo target, linker, and flags (here: [`.cargo/config.toml`](./first-script/.cargo/config.toml)) troubleshoot the rest of the problems with an AI.
 
 ## Tangential Topics
 
