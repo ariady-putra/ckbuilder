@@ -6,13 +6,13 @@
 ## Milestones
 
 1. Continued ["Phase 2: Scripts & Smart Contracts"](https://website-sooty-chi-72.vercel.app/lessons)
-   - Lesson 8: Hash Lock Script: [created a Shell script to automate scaffolding a new Nervos contract project and configuring Rust environment](./08-hash-lock-script/contracts/init.sh)
+   - Lesson 8: Writing a Hash Lock Script: [created a Shell script to automate scaffolding a new Nervos contract project and configuring Rust environment](./08-hash-lock-script/contracts/init.sh)
      | `./init.sh project-name` |
      |--------------------------|
      | <img src="./assets/images/i.gif" /> |
-     
-     | `./debug.sh` |
-     |--------------|
+
+     | `./debug.sh`                         |
+     | ------------------------------------ |
      | <img src="./assets/images/ii.gif" /> |
 
 ## Blockers
