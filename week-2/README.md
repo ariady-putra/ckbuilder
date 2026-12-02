@@ -6,21 +6,56 @@
 ## Milestones
 
 1. Continued ["Phase 2: Scripts & Smart Contracts"](https://website-sooty-chi-72.vercel.app/lessons)
-   - Lesson 8: Writing a Hash Lock Script: [created a Shell script to automate scaffolding a new Nervos contract project and configuring Rust environment](./08-hash-lock-script/contracts/init.sh)
-     | `./init.sh project-name` |
-     |--------------------------|
+   - Lesson 8: Writing a Hash Lock Script: created a [Shell script](./08-hash-lock-script/contracts/init.sh) to automate scaffolding a new Nervos contract project and configuring Rust environment
+
+     | `./init.sh project-name`            |
+     | ----------------------------------- |
      | <img src="./assets/images/i.gif" /> |
 
      | `./debug.sh`                         |
      | ------------------------------------ |
      | <img src="./assets/images/ii.gif" /> |
 
+2. Basic exercises:
+   - [Transfer CKB](https://docs.nervos.org/docs/dapp/transfer-ckb)
+     - Screenshots: [here](./assets/images/proofs/exercises/1%20-%20Transfer%20CKB/)
+     - TxHash: `0x01b6009c656d3ee31ccfb9fc5febcf108784556a2da152169662f2ccbf4bbe29`
+   - [Store Data on Cell](https://docs.nervos.org/docs/dapp/store-data-on-cell)
+     - Screenshots: [here](./assets/images/proofs/exercises/2%20-%20Store%20Data/)
+     - TxHash: `0x6fe0778d63d0f1455b1da9f7a1c129f6127edc24d25063d02161010c939dbad5`
+   - [Create Fungible Token](https://docs.nervos.org/docs/dapp/create-token)
+     - Screenshots: [here](./assets/images/proofs/exercises/3%20-%20Mint%20Token/)
+     - xUDT Args: `0x70e5da47f61443dd3c36a6479afb9ede28bdce71e191c125551c12678b16f0b300000000`
+   - [Create DOB](https://docs.nervos.org/docs/dapp/create-dob)
+     - Screenshots: [here](./assets/images/proofs/exercises/4%20-%20Mint%20DOB/)
+     - Spore ID: `0x0ea6663c4e422016e623659a4b38d6b32296ecde47c34b7d020c9251e13b6a6e`
+   - [Build a Simple Lock](https://docs.nervos.org/docs/dapp/simple-lock)
+     - Screenshots: [here](./assets/images/proofs/exercises/5%20-%20Build%20Lock%20Script/)
+     - Contract ScriptHash: `0xcd262cb39d9e83f63e5415a56a23982fb6ae79b993e3cf371c12fad71dd23519`
+     - Contract Deployment TxHash: `0x2e42bac44626e32f8b8f24f602ee5aa58bc334b3c1f7de6d4ad96bd8ac5e933f`
+     - Contract OutPoint: `0x2e42bac44626e32f8b8f24f602ee5aa58bc334b3c1f7de6d4ad96bd8ac5e933f:0`
+     - ckb-js-vm OutPoint: `0x756fdaf0d1ba1d2e03dc13c71c967b24021bc054893a766ccee6879c468892d2:0`
+     - HashLock Address: `ckt1qqlfk6l2mynmaa30edt0p3ulf773kuulxtwjy2l2cyxngmefrzldwqgqqrxjvt9nnk0g8a372s26263rnqhmdtnehxf78nehrsf044ca6g63jpqsdyg7f7p70y8pavhnn00ly0qaksldttujr8mk8et38zd0yyjeegqu7mhl`
+     - Unlock TxHash: `0x5757fcd1d52696e9a1ca76c88225d03e35ccba9b1f652a17437e26389a7a5cf7`
+
+3. TODO: Read [L1 Developer Course](https://nervos.gitbook.io/developer-training-course/lab-exercise-setup)
+
 ## Blockers
 
 1. I haven't figured out how to hash some value onchain. In the code example, they use `ckb_std::blake2b::new_blake2b()` to create a hasher, but `ckb_std::blake2b` isn't available for me.
 
+2. When creating a DOB, if the image is too big, it might exceed transaction size limit.
+   - the error looks like [this](./blockers/2.png)
+
+3. When creating a DOB, if the image size is greater than the available capacity (CKB), the transaction will fail to be submitted.
+   - the error looks like [this](./blockers/3.png)
+
 ## Solutions
 
 1. Unresolved yet.
+
+2. Resize image.
+
+3. Top-up funds.
 
 ## Tangential Topics
