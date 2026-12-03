@@ -38,7 +38,12 @@
      - HashLock Address: `ckt1qqlfk6l2mynmaa30edt0p3ulf773kuulxtwjy2l2cyxngmefrzldwqgqqrxjvt9nnk0g8a372s26263rnqhmdtnehxf78nehrsf044ca6g63jpqsdyg7f7p70y8pavhnn00ly0qaksldttujr8mk8et38zd0yyjeegqu7mhl`
      - Unlock TxHash: `0x5757fcd1d52696e9a1ca76c88225d03e35ccba9b1f652a17437e26389a7a5cf7`
 
-3. TODO: Read [L1 Developer Course](https://nervos.gitbook.io/developer-training-course/lab-exercise-setup)
+3. Played with [CCC](https://docs.ckbccc.com/en)
+   - project: [my-ccc-app](./my-ccc-app/)
+   - deployed: https://ariady-ccc.web.app/
+     <img src="./assets/images/proofs/ccc/live.png">
+
+TODO: Continue exploring CCC
 
 ## Blockers
 
@@ -58,4 +63,12 @@
 
 3. Top-up funds.
 
-## Tangential Topics
+## Additional Resources
+
+- Watched ["Introduction to CKB development"](https://www.youtube.com/watch?v=qteVuDGQbTc) (~20mins.)
+
+  The video discusses about a high-level overview of Nervos CKB development workflow: from unit testing -> local devnet deployment -> live testnet environment. The video also discusses about a usecase example: a book publishing dApp where the buyers could mint the book NFTs and the author gets paid, as well as other potential additional features such as upgrading the access rights and integration with other services in the ecosystem.
+
+- Watched ["Introduction to Fiber Network and Hosted LSP"](https://www.youtube.com/watch?v=e_rr0K62XxY) (~9mins.)
+
+  The video discusses about a payment channel protocol available on Nervos CKB blockchain, Fiber Network. Where 2 parties can perform multiple payment transactions between eachother securely offchain and only settles once onchain at the end, thereby increasing the speed and scalability of the blockchain. Example usecases given are AI agents paying multiple API requests in crypto, and video game players exchanging game items.
