@@ -43,11 +43,19 @@
    - deployed: https://ariady-ccc.web.app/
      <img src="./assets/images/proofs/ccc/live.png">
 
-TODO: Continue exploring CCC
+4. Learned more [technical details](https://docs.ckbccc.com/en/docs/concepts/cell-model#addresses) about CKB Address:
+
+   > A CKB address is a `bech32m` encoding of a lock script. It combines the script's `codeHash`, `hashType`, and `args`, with a network prefix `ckb` for mainnet, or `ckt` for testnet.
+
+5. Read ["CCC Core Concepts"](https://docs.ckbccc.com/en/docs/concepts).
+   Interesting topics:
+   - when you need to control over how change-capacity is handled: [custom change logic](https://docs.ckbccc.com/en/docs/concepts/transaction#advanced-custom-change-logic)
+   - when you need to explicitly attach some scripts to the transaction: [adding cell dependencies](https://docs.ckbccc.com/en/docs/concepts/transaction#advanced-adding-cell-dependencies)
+   - resolve custom address format: [`AddressResolver`](https://docs.ckbccc.com/en/docs/concepts/address) (could be used for your custom name-service)
 
 ## Blockers
 
-1. I haven't figured out how to hash some value onchain. In the code example, they use `ckb_std::blake2b::new_blake2b()` to create a hasher, but `ckb_std::blake2b` isn't available for me.
+1. I haven't figured out how to hash some value onchain (with Rust). In the code example, they use `ckb_std::blake2b::new_blake2b()` to create a hasher, but `ckb_std::blake2b` isn't available for me.
 
 2. When creating a DOB, if the image is too big, it might exceed transaction size limit.
    - the error looks like [this](./blockers/2.png)
@@ -65,10 +73,19 @@ TODO: Continue exploring CCC
 
 ## Additional Resources
 
-- Watched ["Introduction to CKB development"](https://www.youtube.com/watch?v=qteVuDGQbTc) (~20mins.)
+- Watched ["Introduction to CKB development"](https://www.youtube.com/watch?v=qteVuDGQbTc) (~20s mins.)
 
   The video discusses about a high-level overview of Nervos CKB development workflow: from unit testing -> local devnet deployment -> live testnet environment. The video also discusses about a usecase example: a book publishing dApp where the buyers could mint the book NFTs and the author gets paid, as well as other potential additional features such as upgrading the access rights and integration with other services in the ecosystem.
 
-- Watched ["Introduction to Fiber Network and Hosted LSP"](https://www.youtube.com/watch?v=e_rr0K62XxY) (~9mins.)
+- Watched ["Introduction to Fiber Network and Hosted LSP"](https://www.youtube.com/watch?v=e_rr0K62XxY) (~9 mins.)
 
   The video discusses about a payment channel protocol available on Nervos CKB blockchain, Fiber Network. Where 2 parties can perform multiple payment transactions between eachother securely offchain and only settles once onchain at the end, thereby increasing the speed and scalability of the blockchain. Example usecases given are AI agents paying multiple API requests in crypto, and video game players exchanging game items.
+
+- Watched ["What Makes a Startup Investable? An Investor's Perspective"](https://www.youtube.com/watch?v=UeVrk3Q4Zg0) (~20s mins.)
+
+  While the video isn't technical, it's valuable to figure out what kind of project worth building on Nervos CKB. Key questions to ask before deciding on what to build:
+  - What is the problem? Is the _pain_ real, and is the market big? What evidence shows people _want_ the solution?
+  - Can we really execute and learn fast?
+  - How would the business make money, and scale? Can it potentially grow efficiently and stay defensible? How would it endure?
+
+  Interesting [checklist](./assets/images/Investment-Ready%20Checklist.png) (in-case you need some VC funding).

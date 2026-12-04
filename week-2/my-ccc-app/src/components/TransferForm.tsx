@@ -1,7 +1,7 @@
 import { ccc } from "@ckb-ccc/connector-react";
+import { toast } from "react-toastify";
 import { transfer } from "../utils/transfer";
 import { useRef, useState } from "react";
-import { toast } from "react-toastify";
 
 export default function TransferForm() {
   const { signerInfo } = ccc.useCcc();

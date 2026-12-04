@@ -42,7 +42,7 @@ There must be at least 61 CKB per Cell, recommended: at least 62 CKB (sources: h
 
 ## CKB Address
 
-An example of a [CKB address](https://docs.nervos.org/docs/ckb-fundamentals/ckb-address):
+A [CKB address](https://docs.ckbccc.com/en/docs/concepts/cell-model#addresses) is a `bech32m` encoding of a lock script. It combines the script's `codeHash`, `hashType`, and `args`, with a network prefix `ckb` for mainnet, or `ckt` for testnet. An example of a CKB address:
 
 ```
 ckb1qzda0cr08m85hc8jlnfp3zer7xulejywt49kt2rr0vthywaa50xwsqdnnw7qkdnnclfkg59uzn8umtfd2kwxceqxwquc4
@@ -54,6 +54,8 @@ Components:
 - Separator: always `1`
 - Data part: base32 encoded
 - Checksum: the last 6 characters
+
+(source: https://docs.nervos.org/docs/ckb-fundamentals/ckb-address)
 
 ## Consensus
 
