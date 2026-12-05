@@ -3,17 +3,18 @@ import { useEffect, useState } from "react";
 import DisconnectButton from "./DisconnectButton";
 
 export default function NavBar() {
-  const { signerInfo, wallet } = ccc.useCcc();
+  const { wallet } = ccc.useCcc();
+  const signer = ccc.useSigner();
 
   const [nativeAddress, setNativeAddress] = useState("");
   const [ckbAddress, setCkbAddress] = useState("");
   const [balance, setBalance] = useState(0n);
 
   useEffect(() => {
-    signerInfo?.signer.getInternalAddress().then(setNativeAddress);
-    signerInfo?.signer.getRecommendedAddress().then(setCkbAddress);
-    signerInfo?.signer.getBalance().then(setBalance);
-  }, [signerInfo]);
+    signer?.getInternalAddress().then(setNativeAddress);
+    signer?.getRecommendedAddress().then(setCkbAddress);
+    signer?.getBalance().then(setBalance);
+  }, [signer]);
 
   return (
     <div className="flex justify-between items-center sticky top-0 p-4">

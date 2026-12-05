@@ -4,7 +4,7 @@ import { transfer } from "../utils/transfer";
 import { useRef, useState } from "react";
 
 export default function TransferForm() {
-  const { signerInfo } = ccc.useCcc();
+  const signer = ccc.useSigner();
 
   const toAddress = useRef<HTMLInputElement>(null);
   const amount = useRef<HTMLInputElement>(null);
@@ -18,7 +18,7 @@ export default function TransferForm() {
         e.preventDefault();
         setLoading(() => true);
         transfer({
-          signer: signerInfo!.signer,
+          signer: signer!,
           toAddress: toAddress.current!.value,
           amount: amount.current!.value,
         })

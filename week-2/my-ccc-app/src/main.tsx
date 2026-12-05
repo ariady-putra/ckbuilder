@@ -10,6 +10,7 @@ createRoot(document.getElementById("root")!).render(
     <ccc.Provider name="Ariady CCC App" icon="/favicon.svg">
       <App />
     </ccc.Provider>
+
     <ToastContainer position="bottom-right" theme="colored" />
   </StrictMode>,
 );
