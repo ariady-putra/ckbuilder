@@ -26,5 +26,9 @@ export async function transfer({ signer, toAddress, amount }: {
   const txHash = await signer.sendTransaction(tx);
   console.log("Transaction sent:", txHash);
 
+  // Wait for the tx to be confirmed onchain
+  const response = await signer.client.waitTransaction(txHash);
+  console.log("Tx status:", response?.status);
+
   return txHash;
 }

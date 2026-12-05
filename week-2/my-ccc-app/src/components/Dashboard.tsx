@@ -1,5 +1,6 @@
 import NavBar from "./NavBar";
 import SignatureForm from "./SignatureForm";
+import TokenForm from "./TokenForm";
 import TransferForm from "./TransferForm";
 
 export default function Dashboard() {
@@ -16,6 +17,11 @@ export default function Dashboard() {
         <input type="radio" name="ariady-ccc" className="tab font-bold font-mono text-base-content text-sm" aria-label="Sign/Verify" />
         <div className="tab-content">
           <SignatureForm />
+        </div>
+
+        <input type="radio" name="ariady-ccc" className="tab font-bold font-mono text-base-content text-sm" aria-label="Token" />
+        <div className="tab-content">
+          <TokenForm />
         </div>
       </div>
     </div>

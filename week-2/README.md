@@ -66,6 +66,8 @@
 3. When creating a DOB, if the image size is greater than the available capacity (CKB), the transaction will fail to be submitted.
    - the error looks like [this](./blockers/3.png)
 
+4. Probably not really a blocker, but I haven't been able to issue some xUDT **with metadata**. It looks _broken_ on the explorer, no token name, and the amount is flagged as "unknown", likely because there's no `decimal` information.
+
 ## Solutions
 
 1. Unresolved yet.
@@ -73,6 +75,8 @@
 2. Resize image.
 
 3. Top-up funds.
+
+4. Unresolved yet.
 
 ## Additional Resources
 
