@@ -53,6 +53,9 @@
    - when you need to explicitly attach some scripts to the transaction: [adding cell dependencies](https://docs.ckbccc.com/en/docs/concepts/transaction#advanced-adding-cell-dependencies)
    - resolve custom address format: [`AddressResolver`](https://docs.ckbccc.com/en/docs/concepts/address) (could be used for your custom name-service)
 
+6. Read ["CCC Guides"](https://docs.ckbccc.com/en/docs/guides)
+   - playground: [proofs](./assets/images/proofs/ccc/playground/)
+
 ## Blockers
 
 1. I haven't figured out how to hash some value onchain (with Rust). In the code example, they use `ckb_std::blake2b::new_blake2b()` to create a hasher, but `ckb_std::blake2b` isn't available for me.
