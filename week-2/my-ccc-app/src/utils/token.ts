@@ -1,28 +1,108 @@
 import { ccc } from "@ckb-ccc/connector-react";
 
-export async function mint({ signer, amount }: {
-  signer: ccc.Signer;
-  amount: ccc.NumLike;
-}) {
-  const { script: minterLockScript } = await signer.getRecommendedAddressObj();
-  console.log({ minterLockScript });
+export type Token = {
+  name: string;
+  symbol: string;
+  amount: string | number | bigint;
+  decimal: number;
+};
 
-  const mintTokenScript = await ccc.Script.fromKnownScript(
+/**
+ * Original code: https://github.com/ckb-devrel/ccc/blob/edcfc8b44af964a94823de9ae4cd1e5e059179d2/packages/examples/src/issueUdtSus.ts
+ */
+export async function issue({ signer, token }: {
+  signer: ccc.Signer;
+  token: Token;
+}) {
+  const issuer = await signer.getRecommendedAddressObj();
+
+  // Reserve a `seal` cell with the assumption that the issuer has multiple cells
+  // and the remaining cells are sufficient to pay for the tx fees
+  const seal = await signer.findCells({}).next();
+  const sealCell = seal.value as ccc.Cell;
+  await signer.client.cache.markUnusable(sealCell.outPoint);
+
+  // Lock a cell to store token metadata
+  const singleUseLockScript = await ccc.Script.fromKnownScript(
+    signer.client,
+    ccc.KnownScript.SingleUseLock,
+    sealCell.outPoint.toBytes(),
+  );
+  async function getIssuerTxHash({ signer, singleUseLockScript }: {
+    signer: ccc.Signer;
+    singleUseLockScript: ccc.Script;
+  }) {
+    const tx = ccc.Transaction.from({
+      outputs: [{ lock: singleUseLockScript }],
+    });
+
+    await tx.completeInputsByCapacity(signer);
+    await tx.completeFeeBy(signer);
+
+    const txHash = await signer.sendTransaction(tx);
+    const response = await signer.client.waitTransaction(txHash);
+    console.log("getIssuerTxHash status:", response?.status);
+
+    return txHash;
+  }
+
+  // Prepare `type` scripts
+  const xudtScript = await ccc.Script.fromKnownScript(
     signer.client,
     ccc.KnownScript.XUdt,
-    minterLockScript.hash(),
+    singleUseLockScript.hash(),
   );
-  console.log({ mintTokenScript });
+  const uniqueScript = await ccc.Script.fromKnownScript(
+    signer.client,
+    ccc.KnownScript.UniqueType,
+    "00".repeat(32), // placeholder - will be replaced below with the real TypeId once inputs are known
+  );
 
-  const baseTokenScript = await signer.client.getKnownScript(ccc.KnownScript.XUdt);
-  const [baseTokenScriptCell] = await signer.client.getCellDeps(baseTokenScript.cellDeps);
+  // Calculate `issueAmount`
+  const tokenAmount = ccc.fixedPointFrom(token.amount, token.decimal);
+  const issueAmount = ccc.numLeToBytes(tokenAmount, 16);
 
-  const token = new ccc.udt.Udt(baseTokenScriptCell.outPoint, mintTokenScript, {
-    // TODO: executor: ccc.ssri.ExecutorJsonRpc.new({
-    //   transport: new ccc.JsonRpcTransportHttp(""), // probably not this
-    // }),
+  // Construct `tokenMetadata`
+  const tokenName = ccc.bytesFrom(token.name.slice(0, 255), "utf8");
+  const tokenSymbol = ccc.bytesFrom(token.symbol.slice(0, 255), "utf8");
+  const tokenMetadata = ccc.bytesConcat(
+    ccc.numToBytes(token.decimal, 1),
+    ccc.numToBytes(tokenName.length, 1),
+    tokenName,
+    ccc.numToBytes(tokenSymbol.length, 1),
+    tokenSymbol,
+  );
+
+  // Build tx
+  const tx = ccc.Transaction.from({
+    inputs: [
+      { previousOutput: sealCell.outPoint },
+      {
+        previousOutput: {
+          txHash: await getIssuerTxHash({ signer, singleUseLockScript }),
+          index: 0,
+        },
+      },
+    ],
+    outputs: [
+      { lock: issuer.script, type: xudtScript },
+      { lock: issuer.script, type: uniqueScript },
+    ],
+    outputsData: [issueAmount, tokenMetadata],
   });
-  const { res: tx } = await token.mint(signer, [{ to: minterLockScript, amount }]);
+
+  // Attach scripts
+  await tx.addCellDepsOfKnownScripts(signer.client, [
+    ccc.KnownScript.SingleUseLock,
+    ccc.KnownScript.XUdt,
+    ccc.KnownScript.UniqueType,
+  ]);
+
+  // uniqueScript args must be a TypeId derived from the first input and output index
+  // which is only known once inputs are finalized above
+  const typeIdHash = ccc.hashTypeId(tx.inputs[0], 1);
+  const typeIdBytes = ccc.bytesFrom(typeIdHash).subarray(0, 20);
+  tx.outputs[1].type!.args = ccc.hexFrom(typeIdBytes);
 
   // CCC selects input cells to cover the outputs
   await tx.completeInputsByCapacity(signer);
@@ -32,7 +112,7 @@ export async function mint({ signer, amount }: {
 
   // Sign and broadcast - returns the transaction hash
   const txHash = await signer.sendTransaction(tx);
-  console.log("Token minted:", txHash);
+  console.log("Token issued:", txHash);
 
   // Wait for the tx to be confirmed onchain
   const response = await signer.client.waitTransaction(txHash);

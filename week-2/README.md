@@ -56,6 +56,10 @@
 6. Read ["CCC Guides"](https://docs.ckbccc.com/en/docs/guides)
    - playground: [proofs](./assets/images/proofs/ccc/playground/)
 
+7. Learned and implemented Single-Use-Seal (SUS) xUDT pattern.
+
+   If you're familiar with Cardano's CIP-68, the concept is very similar. On the outputs-side, there are at least 2 cells, 1 cell stores the token metadata (`Reference token` - Cardano terminology), and the remaining cells hold the _"physical"_ tokens (`User token` - Cardano terminology).
+
 ## Blockers
 
 1. I haven't figured out how to hash some value onchain (with Rust). In the code example, they use `ckb_std::blake2b::new_blake2b()` to create a hasher, but `ckb_std::blake2b` isn't available for me.
@@ -66,7 +70,7 @@
 3. When creating a DOB, if the image size is greater than the available capacity (CKB), the transaction will fail to be submitted.
    - the error looks like [this](./blockers/3.png)
 
-4. Probably not really a blocker, but I haven't been able to issue some xUDT **with metadata**. It looks _broken_ on the explorer, no token name, and the amount is flagged as "unknown", likely because there's no `decimal` information.
+4. The basic tutorial doesn't issue xUDT **with metadata**. It looks _broken_ on the explorer, no token name, and the amount is flagged as "unknown", likely because there's no `decimal` information.
 
 ## Solutions
 
@@ -76,7 +80,7 @@
 
 3. Top-up funds.
 
-4. Unresolved yet.
+4. Use [Single-Use-Seal (SUS) pattern](https://github.com/ckb-devrel/ccc/blob/edcfc8b44af964a94823de9ae4cd1e5e059179d2/packages/examples/src/issueUdtSus.ts), my implementation: [here](./my-ccc-app/src/utils/token.ts#L13) (with assumptions: the issuer must have multiple cells, and the remaining cells must be enough to cover the transaction fees). Token issuance TxHash: [`0xca8be96313946d40f5ab481c3121f4bdc033d60236441a3562a2356f64d09bea`](https://testnet.explorer.nervos.org/xudt/0xca8be96313946d40f5ab481c3121f4bdc033d60236441a3562a2356f64d09bea) (token name: `Token Name`, symbol: `SYMBOL`, amount: `100.00`, decimals: `2`).
 
 ## Additional Resources
 
