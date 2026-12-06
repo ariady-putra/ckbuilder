@@ -22,7 +22,7 @@ export async function issue({ signer, token }: {
   const sealCell = seal.value as ccc.Cell;
   await signer.client.cache.markUnusable(sealCell.outPoint);
 
-  // Lock a cell to store token metadata
+  // Lock a cell to be consumed during token issuance as a part of the requirements
   const singleUseLockScript = await ccc.Script.fromKnownScript(
     signer.client,
     ccc.KnownScript.SingleUseLock,
@@ -98,14 +98,14 @@ export async function issue({ signer, token }: {
     ccc.KnownScript.UniqueType,
   ]);
 
+  // CCC selects input cells to cover the outputs
+  await tx.completeInputsByCapacity(signer);
+
   // uniqueScript args must be a TypeId derived from the first input and output index
   // which is only known once inputs are finalized above
   const typeIdHash = ccc.hashTypeId(tx.inputs[0], 1);
   const typeIdBytes = ccc.bytesFrom(typeIdHash).subarray(0, 20);
   tx.outputs[1].type!.args = ccc.hexFrom(typeIdBytes);
-
-  // CCC selects input cells to cover the outputs
-  await tx.completeInputsByCapacity(signer);
 
   // CCC calculates the fee and adjusts the change output
   await tx.completeFeeBy(signer);

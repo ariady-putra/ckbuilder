@@ -80,7 +80,7 @@
 
 3. Top-up funds.
 
-4. Use [Single-Use-Seal (SUS) pattern](https://github.com/ckb-devrel/ccc/blob/edcfc8b44af964a94823de9ae4cd1e5e059179d2/packages/examples/src/issueUdtSus.ts), my implementation: [here](./my-ccc-app/src/utils/token.ts#L13) (with assumptions: the issuer must have multiple cells, and the remaining cells must be enough to cover the transaction fees). Token issuance TxHash: [`0xca8be96313946d40f5ab481c3121f4bdc033d60236441a3562a2356f64d09bea`](https://testnet.explorer.nervos.org/xudt/0xca8be96313946d40f5ab481c3121f4bdc033d60236441a3562a2356f64d09bea) (token name: `Token Name`, symbol: `SYMBOL`, amount: `100.00`, decimals: `2`).
+4. Use [Single-Use-Seal (SUS) pattern](https://github.com/ckb-devrel/ccc/blob/edcfc8b44af964a94823de9ae4cd1e5e059179d2/packages/examples/src/issueUdtSus.ts), my implementation: [here](./my-ccc-app/src/utils/token.ts#L13) (with assumptions: the issuer must have multiple cells, and the remaining cells must be enough to cover the transaction fees). Token issuance TxHash: [`0xca8be96313946d40f5ab481c3121f4bdc033d60236441a3562a2356f64d09bea`](https://testnet.explorer.nervos.org/xudt/0xca8be96313946d40f5ab481c3121f4bdc033d60236441a3562a2356f64d09bea) (token name: `Token Name`, symbol: `SYMBOL`, amount: `100.00`, decimal: `2`).
 
 ## Additional Resources
 
