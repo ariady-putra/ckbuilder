@@ -4,7 +4,7 @@ export type Token = {
   name: string;
   symbol: string;
   amount: string | number | bigint;
-  decimal: number;
+  decimals: number;
 };
 
 /**
@@ -18,7 +18,7 @@ export async function issue({ signer, token }: {
 
   // Reserve a `seal` cell with the assumption that the issuer has multiple cells
   // and the remaining cells are sufficient to pay for the tx fees
-  const seal = await signer.findCells({}).next();
+  const seal = await signer.findCells({ script: null }).next();
   const sealCell = seal.value as ccc.Cell;
   await signer.client.cache.markUnusable(sealCell.outPoint);
 
@@ -59,14 +59,14 @@ export async function issue({ signer, token }: {
   );
 
   // Calculate `issueAmount`
-  const tokenAmount = ccc.fixedPointFrom(token.amount, token.decimal);
+  const tokenAmount = ccc.fixedPointFrom(token.amount, token.decimals);
   const issueAmount = ccc.numLeToBytes(tokenAmount, 16);
 
   // Construct `tokenMetadata`
   const tokenName = ccc.bytesFrom(token.name.slice(0, 255), "utf8");
   const tokenSymbol = ccc.bytesFrom(token.symbol.slice(0, 255), "utf8");
   const tokenMetadata = ccc.bytesConcat(
-    ccc.numToBytes(token.decimal, 1),
+    ccc.numToBytes(token.decimals, 1),
     ccc.numToBytes(tokenName.length, 1),
     tokenName,
     ccc.numToBytes(tokenSymbol.length, 1),
@@ -106,6 +106,7 @@ export async function issue({ signer, token }: {
   const typeIdHash = ccc.hashTypeId(tx.inputs[0], 1);
   const typeIdBytes = ccc.bytesFrom(typeIdHash).subarray(0, 20);
   tx.outputs[1].type!.args = ccc.hexFrom(typeIdBytes);
+  console.log("Unique script args:", tx.outputs[1].type?.args);
 
   // CCC calculates the fee and adjusts the change output
   await tx.completeFeeBy(signer);
@@ -119,4 +120,35 @@ export async function issue({ signer, token }: {
   console.log("Tx status:", response?.status);
 
   return txHash;
+}
+
+export async function view({ client, uniqueScriptArgs }: {
+  client: ccc.Client;
+  uniqueScriptArgs: string;
+}) {
+  const uniqueScript = await ccc.Script.fromKnownScript(
+    client,
+    ccc.KnownScript.UniqueType,
+    uniqueScriptArgs,
+  );
+
+  const unique = await client.findCellsByType(uniqueScript).next();
+  const uniqueCell = unique.value as ccc.Cell;
+
+  const bz = ccc.bytesFrom(uniqueCell.outputData);
+  const tokenDecimals = bz[0];
+
+  let b = 2;
+  let l = bz[b - 1];
+  const tokenName = ccc.bytesTo(bz.subarray(b, b + l), "utf8");
+
+  b = 3 + l;
+  l = bz[b - 1];
+  const tokenSymbol = ccc.bytesTo(bz.subarray(b, b + l), "utf8");
+
+  return {
+    name: tokenName,
+    symbol: tokenSymbol,
+    decimals: tokenDecimals,
+  };
 }

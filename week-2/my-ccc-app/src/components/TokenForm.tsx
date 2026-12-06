@@ -1,145 +1,24 @@
-import { ccc } from "@ckb-ccc/connector-react";
-import { issue } from "../utils/token";
-import { toast } from "react-toastify";
-import { useRef, useState } from "react";
+import IssueForm from "./tokens/IssueForm";
+import ViewForm from "./tokens/ViewForm";
 
 export default function TokenForm() {
-  const signer = ccc.useSigner();
-
-  const tokenName = useRef<HTMLInputElement>(null);
-  const tokenSymbol = useRef<HTMLInputElement>(null);
-  const tokenDecimal = useRef<HTMLInputElement>(null);
-
-  const issueAmount = useRef<HTMLInputElement>(null);
-
-  const [issuing, setIssuing] = useState(false);
-
   return (
-    <form
-      id="issuer"
-      className="fieldset gap-6"
-      onSubmit={(e) => {
-        e.preventDefault();
-        setIssuing(() => true);
-        issue({
-          signer: signer!,
-          token: {
-            name: `${tokenName.current?.value}`,
-            symbol: `${tokenSymbol.current?.value}`,
-            decimal: parseInt(`${tokenDecimal.current?.value}`),
-            amount: `${issueAmount.current?.value}`,
-          },
-        })
-          .then((txHash) =>
-            toast(
-              <a href={`https://testnet.explorer.nervos.org/transaction/${txHash}`} target="_blank" rel="noreferrer" className="hover:underline">
-                {txHash}
-              </a>,
-              { type: "success" },
-            ),
-          )
-          .catch((error) => toast(`${error.message ?? error}`, { type: "error" }))
-          .finally(() => setIssuing(() => false));
-      }}
-    >
-      <div className="flex flex-col gap-3">
-        <fieldset className="fieldset w-full">
-          <label className="flex flex-col items-start label w-full">
-            <span className="font-bold text-base-content px-3">Token name:</span>
-
-            <label className="input validator w-full font-mono not-dark:outline-success">
-              <input
-                id="tokenName"
-                type="text"
-                className="grow text-base-content placeholder:text-base-content/75"
-                placeholder="Token Name"
-                required
-                ref={tokenName}
-                readOnly={issuing}
-              />
-            </label>
-
-            <p className="validator-hint hidden px-3 not-dark:invert">Required</p>
-          </label>
-        </fieldset>
-
-        <fieldset className="fieldset w-full">
-          <label className="flex flex-col items-start label w-full">
-            <span className="font-bold text-base-content px-3">Token symbol:</span>
-
-            <label className="input validator w-full font-mono not-dark:outline-success">
-              <input
-                id="tokenSymbol"
-                type="text"
-                className="grow text-base-content placeholder:text-base-content/75"
-                placeholder="SMBL"
-                required
-                ref={tokenSymbol}
-                readOnly={issuing}
-              />
-            </label>
-
-            <p className="validator-hint hidden px-3 not-dark:invert">Required</p>
-          </label>
-        </fieldset>
-
-        <fieldset className="fieldset w-full">
-          <label className="flex flex-col items-start label w-full">
-            <span className="font-bold text-base-content px-3">Token decimals:</span>
-
-            <label className="input validator w-full font-mono not-dark:outline-success">
-              <input
-                id="tokenDecimals"
-                type="number"
-                min={0}
-                max={255}
-                step={1}
-                className="grow text-base-content placeholder:text-base-content/75"
-                placeholder="8"
-                required
-                ref={tokenDecimal}
-                readOnly={issuing}
-              />
-            </label>
-
-            <p className="validator-hint hidden px-3 not-dark:invert">Required</p>
-          </label>
-        </fieldset>
-
-        <fieldset className="fieldset w-full">
-          <label className="flex flex-col items-start label w-full">
-            <span className="font-bold text-base-content px-3">Issue amount:</span>
-
-            <label className="input validator w-full font-mono not-dark:outline-success">
-              <input
-                id="issueAmount"
-                type="number"
-                min={tokenDecimal.current?.value ? 10 ^ -tokenDecimal.current.value : undefined}
-                max={2 ^ 128}
-                step={tokenDecimal.current?.value ? 10 ^ -tokenDecimal.current.value : undefined}
-                className="grow text-base-content placeholder:text-base-content/75"
-                placeholder="1234.5678"
-                required
-                ref={issueAmount}
-                readOnly={issuing}
-              />
-            </label>
-
-            <p className="validator-hint hidden px-3 not-dark:invert">Required</p>
-          </label>
-        </fieldset>
+    <div className="join join-vertical w-full">
+      <div className="collapse collapse-arrow join-item">
+        <input type="radio" name="token-form" defaultChecked />
+        <div className="collapse-title text-start">Issue</div>
+        <div className="collapse-content">
+          <IssueForm />
+        </div>
       </div>
 
-      <div className="flex justify-end w-full gap-3 not-dark:invert not-dark:saturate-75">
-        <button id="issue" className="btn btn-primary" type="submit" disabled={issuing}>
-          <span className="loading" hidden={!issuing} />
-          Issue
-        </button>
-
-        <button className="btn btn-error btn-soft" type="reset" disabled={issuing}>
-          Reset
-        </button>
+      <div className="collapse collapse-arrow join-item">
+        <input type="radio" name="token-form" />
+        <div className="collapse-title text-start">View</div>
+        <div className="collapse-content">
+          <ViewForm />
+        </div>
       </div>
-    </form>
+    </div>
   );
 }
