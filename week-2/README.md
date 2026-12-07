@@ -70,7 +70,9 @@
 3. When creating a DOB, if the image size is greater than the available capacity (CKB), the transaction will fail to be submitted.
    - the error looks like [this](./blockers/3.png)
 
-4. The basic tutorial doesn't issue xUDT **with metadata**. It looks _broken_ on the explorer, no token name, and the amount is flagged as "unknown", likely because there's no `decimal` information.
+4. The basic tutorial doesn't issue xUDT **with metadata**. It looks _broken_ on the explorer, no token name, and the amount is flagged as "unknown", likely because there's no `decimals` information.
+
+5. Tokens minted with Single-Use-Seal (SUS) pattern based on the code [here](https://github.com/ckb-devrel/ccc/blob/edcfc8b44af964a94823de9ae4cd1e5e059179d2/packages/examples/src/issueUdtSus.ts) lacks token image (icon).
 
 ## Solutions
 
@@ -80,7 +82,9 @@
 
 3. Top-up funds.
 
-4. Use [Single-Use-Seal (SUS) pattern](https://github.com/ckb-devrel/ccc/blob/edcfc8b44af964a94823de9ae4cd1e5e059179d2/packages/examples/src/issueUdtSus.ts), my implementation: [here](./my-ccc-app/src/utils/token.ts#L13) (with assumptions: the issuer must have multiple cells, and the remaining cells must be enough to cover the transaction fees). Token issuance TxHash: [`0xf7abb791249beb20bda870e75c583f6d857550b901ed440cb9b605fb74b78afe`](https://testnet.explorer.nervos.org/xudt/0xf7abb791249beb20bda870e75c583f6d857550b901ed440cb9b605fb74b78afe) (token name: `Week-2`, symbol: `W2`, amount: `100.00`, decimal: `2`).
+4. Use [Single-Use-Seal (SUS) pattern](https://github.com/ckb-devrel/ccc/blob/edcfc8b44af964a94823de9ae4cd1e5e059179d2/packages/examples/src/issueUdtSus.ts), my implementation: [here](./my-ccc-app/src/utils/token.ts#L13) (with assumptions: the issuer must have multiple cells, and the remaining cells must be sufficient to cover the transaction fees). Token issuance TxHash: [`0xf7abb791249beb20bda870e75c583f6d857550b901ed440cb9b605fb74b78afe`](https://testnet.explorer.nervos.org/xudt/0xf7abb791249beb20bda870e75c583f6d857550b901ed440cb9b605fb74b78afe) (token name: `Week-2`, symbol: `W2`, amount: `100.00`, decimal: `2`).
+
+5. Unresolved yet.
 
 ## Additional Resources
 

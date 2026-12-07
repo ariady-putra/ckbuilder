@@ -3,6 +3,7 @@ import { ccc } from "@ckb-ccc/connector-react";
 export type Token = {
   name: string;
   symbol: string;
+  // image: string;
   amount: string | number | bigint;
   decimals: number;
 };
@@ -18,7 +19,10 @@ export async function issue({ signer, token }: {
 
   // Reserve a `seal` cell with the assumption that the issuer has multiple cells
   // and the remaining cells are sufficient to pay for the tx fees
-  const seal = await signer.findCells({ script: null }).next();
+  const seal = await signer.findCells({
+    outputData: null, // if outputData != null, the cell might hold some script
+    script: null, // if script != null, the cell might have some spending logic
+  }).next();
   const sealCell = seal.value as ccc.Cell;
   await signer.client.cache.markUnusable(sealCell.outPoint);
 
@@ -65,12 +69,15 @@ export async function issue({ signer, token }: {
   // Construct `tokenMetadata`
   const tokenName = ccc.bytesFrom(token.name.slice(0, 255), "utf8");
   const tokenSymbol = ccc.bytesFrom(token.symbol.slice(0, 255), "utf8");
+  // const tokenImage = ccc.bytesFrom(token.image.slice(0, 255), "utf8");
   const tokenMetadata = ccc.bytesConcat(
     ccc.numToBytes(token.decimals, 1),
     ccc.numToBytes(tokenName.length, 1),
     tokenName,
     ccc.numToBytes(tokenSymbol.length, 1),
     tokenSymbol,
+    // ccc.numToBytes(tokenImage.length, 1),
+    // tokenImage,
   );
 
   // Build tx
@@ -151,4 +158,46 @@ export async function view({ client, uniqueScriptArgs }: {
     symbol: tokenSymbol,
     decimals: tokenDecimals,
   };
+}
+
+export async function transfer({ signer, xudtArgs, toAddress, amount }: {
+  signer: ccc.Signer;
+  xudtArgs: string;
+  toAddress: string;
+  amount: bigint;
+}) {
+  const xudtScript = await ccc.Script.fromKnownScript(
+    signer.client,
+    ccc.KnownScript.XUdt,
+    xudtArgs,
+  );
+
+  const baseTokenScript = await signer.client.getKnownScript(ccc.KnownScript.XUdt);
+  const [baseTokenScriptCell] = await signer.client.getCellDeps(baseTokenScript.cellDeps);
+
+  const token = new ccc.udt.Udt(baseTokenScriptCell.outPoint, xudtScript);
+
+  const { script: toLock } = await ccc.Address.fromString(toAddress, signer.client);
+
+  let { res: tx } = await token.transfer(signer, [
+    { to: toLock, amount },
+  ]);
+
+  tx = await token.completeBy(tx, signer);
+
+  // CCC selects input cells to cover the outputs
+  await tx.completeInputsByCapacity(signer);
+
+  // CCC calculates the fee and adjusts the change output
+  await tx.completeFeeBy(signer);
+
+  // Sign and broadcast - returns the transaction hash
+  const txHash = await signer.sendTransaction(tx);
+  console.log("Transaction sent:", txHash);
+
+  // Wait for the tx to be confirmed onchain
+  const response = await signer.client.waitTransaction(txHash);
+  console.log("Tx status:", response?.status);
+
+  return txHash;
 }

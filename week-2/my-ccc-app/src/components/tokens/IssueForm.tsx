@@ -8,6 +8,7 @@ export default function IssueForm() {
 
   const tokenName = useRef<HTMLInputElement>(null);
   const tokenSymbol = useRef<HTMLInputElement>(null);
+  // const tokenImage = useRef<HTMLInputElement>(null);
   const tokenDecimals = useRef<HTMLInputElement>(null);
 
   const issueAmount = useRef<HTMLInputElement>(null);
@@ -26,6 +27,7 @@ export default function IssueForm() {
           token: {
             name: `${tokenName.current?.value}`,
             symbol: `${tokenSymbol.current?.value}`,
+            // image: `${tokenImage.current?.value}`,
             decimals: parseInt(`${tokenDecimals.current?.value}`),
             amount: `${issueAmount.current?.value}`,
           },
@@ -83,6 +85,26 @@ export default function IssueForm() {
           </label>
         </fieldset>
 
+        {/* <fieldset className="fieldset w-full">
+          <label className="flex flex-col items-start label w-full">
+            <span className="font-bold text-base-content px-3">Token image:</span>
+
+            <label className="input validator w-full font-mono not-dark:outline-success">
+              <input
+                id="tokenImage"
+                type="text"
+                className="grow text-base-content placeholder:text-base-content/75"
+                placeholder="https://... | ipfs://..."
+                required
+                ref={tokenImage}
+                readOnly={loading}
+              />
+            </label>
+
+            <p className="validator-hint hidden px-3 not-dark:invert">Required</p>
+          </label>
+        </fieldset> */}
+
         <fieldset className="fieldset w-full">
           <label className="flex flex-col items-start label w-full">
             <span className="font-bold text-base-content px-3">Token decimals:</span>
@@ -117,7 +139,6 @@ export default function IssueForm() {
                 min={tokenDecimals.current?.value ? 10 ^ -tokenDecimals.current.value : undefined}
                 step={tokenDecimals.current?.value ? 10 ^ -tokenDecimals.current.value : undefined}
                 className="grow text-base-content placeholder:text-base-content/75"
-                placeholder="1234.5678"
                 required
                 ref={issueAmount}
                 readOnly={loading}

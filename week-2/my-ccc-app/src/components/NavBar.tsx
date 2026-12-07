@@ -17,7 +17,7 @@ export default function NavBar() {
   }, [signer]);
 
   return (
-    <div className="flex justify-between items-center sticky top-0 p-4">
+    <div className="flex justify-between items-center backdrop-blur-xl sticky top-0 p-4 z-50">
       {/* Wallet */}
       <div className="flex items-center gap-3">
         <p className="font-bold font-mono text-sm">Connected: {wallet?.name}</p>

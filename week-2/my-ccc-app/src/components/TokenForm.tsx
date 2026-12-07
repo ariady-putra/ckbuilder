@@ -1,4 +1,5 @@
 import IssueForm from "./tokens/IssueForm";
+import TransferForm from "./tokens/TransferForm";
 import ViewForm from "./tokens/ViewForm";
 
 export default function TokenForm() {
@@ -17,6 +18,14 @@ export default function TokenForm() {
         <div className="collapse-title text-start">View</div>
         <div className="collapse-content">
           <ViewForm />
+        </div>
+      </div>
+
+      <div className="collapse collapse-arrow join-item">
+        <input type="radio" name="token-form" />
+        <div className="collapse-title text-start">Transfer</div>
+        <div className="collapse-content">
+          <TransferForm />
         </div>
       </div>
     </div>
