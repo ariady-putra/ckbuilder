@@ -1,0 +1,39 @@
+# Builder Track Weekly Report - Week 3
+
+- **Name:** Ariady Putra
+- **Submitted On:** 14-Dec-2026
+
+## Milestones
+
+1. Continued ["Phase 2: Scripts & Smart Contracts"](https://website-sooty-chi-72.vercel.app/lessons)
+   - Lesson 9: [Script Debugging and Testing](./09-buggy-lock-script/).
+     Key takeaways:
+     - **Debugging methodology**:
+       1. Read the Error
+       2. Reproduce Locally
+       3. Add Debug Prints
+       4. Isolate the Bug
+       5. Fix and Verify
+     - **Common mistakes**:
+       1. Off-by-One in Args Reading
+       2. Wrong Witness Index
+       3. Incorrect Hash Comparison Length
+       4. Missing Error Return After Hash Mismatch
+     - **Testing layers**:
+       1. Positive Tests (Happy Path)
+       2. Negative Tests (Error Paths)
+       3. Boundary Tests
+       4. Index Tests
+       5. Mock Transaction Tests
+       6. Unit Tests in Rust
+       7. Integration Tests on Devnet
+
+## Blockers
+
+1. TODO
+
+## Solutions
+
+1. TODO
+
+## Additional Resources
