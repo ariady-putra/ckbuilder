@@ -27,6 +27,9 @@
        5. Mock Transaction Tests
        6. Unit Tests in Rust
        7. Integration Tests on Devnet
+2. Read about ["Spore protocol"](https://docs.ckbccc.com/en/docs/guides/spore-protocol)
+   - implemented NFT full-cycle (mint-view-transfer-burn), deployed at https://ariady-ccc.web.app/
+     <img src="./assets/images/proofs/spore/live.png" />
 
 ## Blockers
 

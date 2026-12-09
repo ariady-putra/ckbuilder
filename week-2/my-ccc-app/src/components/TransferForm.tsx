@@ -19,8 +19,8 @@ export default function TransferForm() {
         setLoading(() => true);
         transfer({
           signer: signer!,
-          toAddress: toAddress.current!.value,
-          amount: amount.current!.value,
+          toAddress: `${toAddress.current?.value}`,
+          amount: `${amount.current?.value}`,
         })
           .then((txHash) =>
             toast(

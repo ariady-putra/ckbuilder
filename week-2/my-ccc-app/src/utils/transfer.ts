@@ -1,4 +1,5 @@
 import { ccc } from "@ckb-ccc/connector-react";
+import { completeAndSend } from "./transaction";
 
 export async function transfer({ signer, toAddress, amount }: {
   signer: ccc.Signer;
@@ -16,19 +17,5 @@ export async function transfer({ signer, toAddress, amount }: {
     }],
   });
 
-  // CCC selects input cells to cover the outputs
-  await tx.completeInputsByCapacity(signer);
-
-  // CCC calculates the fee and adjusts the change output
-  await tx.completeFeeBy(signer);
-
-  // Sign and broadcast - returns the transaction hash
-  const txHash = await signer.sendTransaction(tx);
-  console.log("Transaction sent:", txHash);
-
-  // Wait for the tx to be confirmed onchain
-  const response = await signer.client.waitTransaction(txHash);
-  console.log("Tx status:", response?.status);
-
-  return txHash;
+  return completeAndSend({ signer, tx });
 }

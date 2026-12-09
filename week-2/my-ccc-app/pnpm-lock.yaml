@@ -11,6 +11,9 @@ importers:
       '@ckb-ccc/connector-react':
         specifier: ^2.3.1
         version: 2.3.1(@types/react@19.3.3)(react@19.3.1)(typescript@7.0.2)(zod@4.6.7)
+      '@ckb-ccc/spore':
+        specifier: ^1.6.17
+        version: 1.6.17(typescript@7.0.2)(zod@4.6.7)
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.1)
