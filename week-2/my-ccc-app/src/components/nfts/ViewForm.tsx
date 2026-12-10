@@ -12,6 +12,7 @@ export default function ViewForm() {
   const [name, setName] = useState<string>();
   const [description, setDescription] = useState<string>();
   const [image, setImage] = useState<any>();
+  const [immortal, setImmortal] = useState<boolean>();
 
   const [loading, setLoading] = useState(false);
 
@@ -28,10 +29,11 @@ export default function ViewForm() {
             clusterId: `${clusterId.current?.value}`,
             sporeId: `${sporeId.current?.value}`,
           })
-            .then(({ name, description, image }) => {
+            .then(({ name, description, image, immortal }) => {
               setName(() => name);
               setDescription(() => description);
               setImage(() => image);
+              setImmortal(() => immortal);
               (document.getElementById("viewerDialog") as HTMLDialogElement).showModal();
             })
             .catch((error) => toast(`${error.message ?? error}`, { type: "error" }))
@@ -94,7 +96,14 @@ export default function ViewForm() {
 
       <dialog id="viewerDialog" className="modal not-dark:invert">
         <div className="modal-box">
-          <h3 className="font-bold text-base-content text-lg">{name}</h3>
+          <div className="flex justify-center items-center gap-1">
+            <h3 className="font-bold text-base-content text-lg">{name}</h3>
+            {immortal && (
+              <span className="font-bold badge badge-primary badge-xs my-auto px-1" title="This NFT cannot be burned.">
+                Immortal
+              </span>
+            )}
+          </div>
 
           <p className="text-base-content py-4">{description}</p>
 

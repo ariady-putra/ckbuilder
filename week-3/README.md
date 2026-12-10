@@ -14,11 +14,13 @@
        3. Add Debug Prints
        4. Isolate the Bug
        5. Fix and Verify
+
      - **Common mistakes**:
        1. Off-by-One in Args Reading
        2. Wrong Witness Index
        3. Incorrect Hash Comparison Length
        4. Missing Error Return After Hash Mismatch
+
      - **Testing layers**:
        1. Positive Tests (Happy Path)
        2. Negative Tests (Error Paths)
@@ -27,9 +29,15 @@
        5. Mock Transaction Tests
        6. Unit Tests in Rust
        7. Integration Tests on Devnet
-2. Read about ["Spore protocol"](https://docs.ckbccc.com/en/docs/guides/spore-protocol)
+
+2. Read about **Spore protocol** - https://docs.ckbccc.com/en/docs/guides/spore-protocol
    - implemented NFT full-cycle (mint-view-transfer-burn), deployed at https://ariady-ccc.web.app/
      <img src="./assets/images/proofs/spore/live.png" />
+
+3. Dove deeper into **Spore Protocol** - https://docs.spore.pro
+   - learned about `immortal` (unburnable NFT) Spores: [implementation](../week-2/my-ccc-app/src/utils/nft.ts#L34)
+
+4. TODO: Learn about **Fiber Network** - https://www.fiber.world/docs
 
 ## Blockers
 

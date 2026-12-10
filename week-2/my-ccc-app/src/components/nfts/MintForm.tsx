@@ -9,6 +9,7 @@ export default function MintForm() {
   const nftName = useRef<HTMLInputElement>(null);
   const nftDescription = useRef<HTMLInputElement>(null);
   const nftImage = useRef<HTMLInputElement>(null);
+  const nftImmortal = useRef<HTMLInputElement>(null);
 
   const [loading, setLoading] = useState(false);
 
@@ -25,6 +26,7 @@ export default function MintForm() {
             name: `${nftName.current?.value}`,
             description: `${nftDescription.current?.value}`,
             image: `${nftImage.current?.value}`,
+            immortal: `${nftImmortal.current?.checked}` === "true",
           },
         })
           .then((txHash) =>
@@ -100,6 +102,11 @@ export default function MintForm() {
             <p className="validator-hint hidden px-3 not-dark:invert">Required</p>
           </label>
         </fieldset>
+
+        <label className="label mx-3">
+          <span className="font-bold text-base-content">Immortal?</span>
+          <input type="checkbox" className="checkbox border" defaultChecked ref={nftImmortal} />
+        </label>
       </div>
 
       <div className="flex justify-end w-full gap-3 not-dark:invert not-dark:saturate-75">

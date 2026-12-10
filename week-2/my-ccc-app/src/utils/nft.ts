@@ -7,6 +7,7 @@ export type NFT = {
   name: string;
   description: string;
   image: string;
+  immortal: boolean;
 };
 
 export async function mint({ signer, nft }: {
@@ -30,7 +31,7 @@ export async function mint({ signer, nft }: {
     data: {
       // contentType: "text/plain",
       // content: new TextEncoder().encode(nft.name),
-      contentType: "image/jpg",
+      contentType: `image/jpg;immortal=${nft.immortal}`,
       content: await image.arrayBuffer(),
       clusterId,
     },
@@ -58,6 +59,7 @@ export async function view({ client, clusterId, sporeId }: {
     name: cluster?.clusterData.name,
     description: cluster?.clusterData.description,
     image: URL.createObjectURL(imageBlob),
+    immortal: spore?.sporeData.contentType.endsWith("immortal=true"),
   };
 }
 
