@@ -37,7 +37,11 @@
 3. Dove deeper into **Spore Protocol** - https://docs.spore.pro
    - learned about `immortal` (unburnable NFT) Spores: [implementation](../week-2/my-ccc-app/src/utils/nft.ts#L34)
 
-4. TODO: Learn about **Fiber Network** - https://www.fiber.world/docs
+4. Learned about **Fiber Network** - https://www.fiber.world/docs
+   - Ran a Native Node ([Docker](./fiber-node/)): [proof](./assets/text/proofs/fiber/info.txt)
+     - [backup](./fiber-node.backup-before-v0.10.1/) (`key` file is intentionally gitignored, even when it's encrypted)
+
+5. TODO: Learn about **Perun** - https://github.com/perun-network/perun-ckb-contract#perun-ckb-contracts-
 
 ## Blockers
 

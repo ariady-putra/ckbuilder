@@ -1,0 +1,37 @@
+[36m   [0m Waiting for response...                                                     [2K[36m.  [0m Waiting for response...                                                     [2K[34maddresses[0m: []
+[34mauto_accept_channel_ckb_funding_amount[0m: [32m0x2540be400[0m
+[34mchain_hash[0m: [32m0x10639e0895502b5688a6be8cf69460d76541bfa4821629d86d62ba0aae3f9606[0m
+[34mchannel_count[0m: [32m0x0[0m
+[34mcommit_hash[0m: [32md9b6bbd-dirty 2026-11-14[0m
+[34mdefault_funding_lock_script[0m: 
+  [34margs[0m: [32m0x0da21f229545508423f629e8a654e1fa8b4f3a2d[0m
+  [34mcode_hash[0m: [32m0x9bd7e06f3ecf4be0f2fcd2188b23f1b9fcc88e5d4b65a8637b17723bbda3cce8[0m
+  [34mhash_type[0m: [32mtype[0m
+[34mfeatures[0m: 
+  - [32mGOSSIP_QUERIES_REQUIRED[0m
+  - [32mBASIC_MPP_REQUIRED[0m
+  - [32mTRAMPOLINE_ROUTING_REQUIRED[0m
+  - [32mCHANNEL_V2_OPTIONAL[0m
+[34mnode_name[0m: [36m~[0m
+[34mopen_channel_auto_accept_min_ckb_funding_amount[0m: [32m0x2540be400[0m
+[34mpeers_count[0m: [32m0x2[0m
+[34mpending_channel_count[0m: [32m0x0[0m
+[34mpubkey[0m: [32m03eff6328593a037ddfc8e04e1ddadd4258b2ed07666902d2d2893ab6f1b192721[0m
+[34mtlc_expiry_delta[0m: [32m0xdbba00[0m
+[34mtlc_fee_proportional_millionths[0m: [32m0x3e8[0m
+[34mtlc_min_value[0m: [32m0x0[0m
+[34mudt_cfg_infos[0m: 
+  - 
+    [34mauto_accept_amount[0m: [32m0x3b9aca00[0m
+    [34mcell_deps[0m: 
+      - 
+        [34mtype_id[0m: 
+          [34margs[0m: [32m0x97d30b723c0b2c66e9cb8d4d0df4ab5d7222cbb00d4a9a2055ce2e5d7f0d8b0f[0m
+          [34mcode_hash[0m: [32m0x00000000000000000000000000000000000000000000000000545950455f4944[0m
+          [34mhash_type[0m: [32mtype[0m
+    [34mname[0m: [32mRUSD[0m
+    [34mscript[0m: 
+      [34margs[0m: [32m0x878fcc6f1f08d48e87bb1c3b3d5083f23f8a39c5d5c764f253b55b998526439b[0m
+      [34mcode_hash[0m: [32m0x1142755a044bf2ee358cba9f2da187ce928c91cd4dc8692ded0337efa677d21a[0m
+      [34mhash_type[0m: [32mtype[0m
+[34mversion[0m: [32m0.10.1[0m
