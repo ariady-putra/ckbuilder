@@ -35,20 +35,17 @@
      <img src="./assets/images/proofs/spore/live.png" />
 
 3. Dove deeper into **Spore Protocol** - https://docs.spore.pro
-   - learned about `immortal` (unburnable NFT) Spores: [implementation](../week-2/my-ccc-app/src/utils/nft.ts#L34)
+   - Learned about `immortal` (unburnable NFT) Spores: [implementation](../week-2/my-ccc-app/src/utils/nft.ts#L34)
 
 4. Learned about **Fiber Network** - https://www.fiber.world/docs
    - Ran a Native Node ([Docker](./fiber-node/)): [proof](./assets/text/proofs/fiber/info.txt)
      - [backup](./fiber-node.backup-before-v0.10.1/) (`key` file is intentionally gitignored, even when it's encrypted)
 
-5. TODO: Learn about **Perun** - https://github.com/perun-network/perun-ckb-contract#perun-ckb-contracts-
+5. Learned about **Perun** - https://hyperledger-labs.github.io/perun-doc/index.html
 
-## Blockers
+   Key takeaways:
+   - Perun is a framework for building blockchain-agnostic payment and state channel apps.
+   - payment/state channel increases blockchain transaction throughput by moving much of the activities offchain and only submitting/settling a handful of transactions to the main chain.
+   - it works by locking user assets onchain, update the balance between users offchain, and only submit the aggregated result to settle on the main chain.
 
-1. TODO
-
-## Solutions
-
-1. TODO
-
-## Additional Resources
+6. TODO: Ideating for a basic app. I've already built a [web-app](https://ariady-ccc.web.app/) covering CKB Transfer, Signature Verification, Token and NFT minting (issuance), querying, transferring, and burning (melting); so I'll probably just polish the app on Sunday, and then come up with another app idea, ideally involving at least a smart contract I write myself.
