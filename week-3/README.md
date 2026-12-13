@@ -31,7 +31,7 @@
        7. Integration Tests on Devnet
 
 2. Read about **Spore protocol** - https://docs.ckbccc.com/en/docs/guides/spore-protocol
-   - implemented NFT full-cycle (mint-view-transfer-burn), deployed at https://ariady-ccc.web.app/
+   - implemented NFT full-cycle (mint-view-transfer-burn), deployed at https://ariady-ccc.web.app
      <img src="./assets/images/proofs/spore/live.png" />
 
 3. Dove deeper into **Spore Protocol** - https://docs.spore.pro
@@ -48,4 +48,11 @@
    - payment/state channel increases blockchain transaction throughput by moving much of the activities offchain and only submitting/settling a handful of transactions to the main chain.
    - it works by locking user assets onchain, update the balance between users offchain, and only submit the aggregated result to settle on the main chain.
 
-6. TODO: Ideating for a basic app. I've already built a [web-app](https://ariady-ccc.web.app/) covering CKB Transfer, Signature Verification, Token and NFT minting (issuance), querying, transferring, and burning (melting); so I'll probably just polish the app on Sunday, and then come up with another app idea, ideally involving at least a smart contract I write myself.
+6. Polished the [app](https://ariady-ccc.web.app) I built showcasing several CCC functionalities such as CKB Transfer, Signature Verification, Token and NFT minting (issuance), querying, transferring, and burning (melting).
+   | https://ariady-ccc.web.app |
+   |:--------------------------:|
+   | <img src="./assets/images/ccc/live.png" /> |
+
+## Next Step
+
+- Ideating for a basic app. I've already built a [web-app](https://ariady-ccc.web.app) mentioned [above](#L51) (source code: [here](../week-2/my-ccc-app/)); so I'll come up with another app idea, ideally involving at least a smart contract I write myself.

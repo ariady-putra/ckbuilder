@@ -75,7 +75,7 @@ export default function ViewForm() {
       </div>
 
       <div className="flex justify-end w-full gap-3 not-dark:invert not-dark:saturate-75">
-        <button id="view" className="btn btn-primary" type="submit" disabled={loading}>
+        <button id="view" className="btn btn-success" type="submit" disabled={loading}>
           <span className="loading" hidden={!loading} />
           Query
         </button>

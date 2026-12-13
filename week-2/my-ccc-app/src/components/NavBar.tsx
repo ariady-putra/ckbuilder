@@ -1,5 +1,6 @@
 import { ccc } from "@ckb-ccc/connector-react";
 import { useEffect, useState } from "react";
+import CopyButton from "./CopyButton";
 import DisconnectButton from "./DisconnectButton";
 
 export default function NavBar() {
@@ -26,16 +27,22 @@ export default function NavBar() {
 
       {/* Address */}
       <div className="flex">
-        <span className="font-bold font-mono text-sm">
-          {ckbAddress.slice(0, 10)}...{ckbAddress.slice(-6)}
-        </span>
+        <div className="space-x-1">
+          <span className="font-bold font-mono text-sm">
+            {ckbAddress.slice(0, 10)}...{ckbAddress.slice(-6)}
+          </span>
+          <CopyButton data={ckbAddress} />
+        </div>
 
         <span className="font-bold font-mono text-sm">&nbsp;</span>
 
         {nativeAddress !== ckbAddress && (
-          <span className="font-bold font-mono text-sm">
-            ({nativeAddress.slice(0, 6)}...{nativeAddress.slice(-4)})
-          </span>
+          <div className="space-x-1">
+            <span className="font-bold font-mono text-sm">
+              ({nativeAddress.slice(0, 6)}...{nativeAddress.slice(-4)})
+            </span>
+            <CopyButton data={nativeAddress} />
+          </div>
         )}
       </div>
 

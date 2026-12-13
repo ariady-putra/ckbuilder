@@ -110,7 +110,7 @@ export default function MintForm() {
       </div>
 
       <div className="flex justify-end w-full gap-3 not-dark:invert not-dark:saturate-75">
-        <button id="mint" className="btn btn-primary" type="submit" disabled={loading}>
+        <button id="mint" className="btn btn-success" type="submit" disabled={loading}>
           <span className="loading" hidden={!loading} />
           Mint
         </button>

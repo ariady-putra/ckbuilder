@@ -12,6 +12,7 @@
   "dependencies": {
     "@ckb-ccc/connector-react": "^2.3.1",
     "@ckb-ccc/spore": "^1.6.17",
+    "@gravity-ui/icons": "^2.24.1",
     "@tailwindcss/vite": "^4.3.5",
     "daisyui": "^5.8.3",
     "react": "^19.3.1",

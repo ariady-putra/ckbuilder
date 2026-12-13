@@ -14,6 +14,9 @@ importers:
       '@ckb-ccc/spore':
         specifier: ^1.6.17
         version: 1.6.17(typescript@7.0.2)(zod@4.6.7)
+      '@gravity-ui/icons':
+        specifier: ^2.24.1
+        version: 2.24.1(react@19.3.1)
       '@tailwindcss/vite':
         specifier: ^4.3.5
         version: 4.3.5(vite@8.4.1)
@@ -338,6 +341,14 @@ packages:
   '@dnsquery/dns-packet@6.1.1':
     resolution: {integrity: sha512-WXTuFvL3G+74SchFAtz3FgIYVOe196ycvGsMgvSH/8Goptb1qpIQtIuM4SOK9G9lhMWYpHxnXyy544ZhluFOew==}
     engines: {node: '>=6'}
+
+  '@gravity-ui/icons@2.24.1':
+    resolution: {integrity: sha512-nV3+sYNnJ6rNI7XojVsLbvOtsP1/j3gDXS7MtFz1bFYb4uiGxAqnfuCpBbheIwInrF/8twQ/EgLoaOtH1lZLZA==}
+    peerDependencies:
+      react: '*'
+    peerDependenciesMeta:
+      react:
+        optional: true
 
   '@ipld/dag-cbor@10.0.2':
     resolution: {integrity: sha512-1eCD4YMTlkx5i36oQUmeAojLS/wu+XCd1Gs31BA0afk0TaVkhnyMofIAT/pi0wV3HS3/G7QSN/1NibhiksMyZQ==}
@@ -2636,6 +2647,12 @@ snapshots:
     dependencies:
       '@leichtgewicht/ip-codec': 2.0.5
       utf8-codec: 1.0.0
+
+  '@gravity-ui/icons@2.24.1(react@19.3.1)':
+    dependencies:
+      tslib: 2.9.1
+    optionalDependencies:
+      react: 19.3.1
 
   '@ipld/dag-cbor@10.0.2':
     dependencies:

@@ -151,7 +151,7 @@ export default function IssueForm() {
       </div>
 
       <div className="flex justify-end w-full gap-3 not-dark:invert not-dark:saturate-75">
-        <button id="issue" className="btn btn-primary" type="submit" disabled={loading}>
+        <button id="issue" className="btn btn-success" type="submit" disabled={loading}>
           <span className="loading" hidden={!loading} />
           Issue
         </button>
