@@ -53,6 +53,9 @@
    |:--------------------------:|
    | <img src="./assets/images/ccc/live.png" /> |
 
+7. Experimented with tools mentioned at [CKB AI](https://ckb-ai.ckbdev.com) page, but the [repo](./ckb-ai/) is intentionally [gitignored](../.gitignore#L3) at the moment because I'm still hesitant paying big AI companies subscription fees.
+   - researched Claude Code vs Codex, found out a tip to use Claude Code for planning and Codex for execution as described here: https://www.datacamp.com/blog/codex-vs-claude-code, because Claude Code burns tokens faster but has more depth for planning while Codex is more efficient to execute tasks.
+
 ## Next Step
 
 - Ideating for a basic app. I've already built a [web-app](https://ariady-ccc.web.app) mentioned [above](#L51) (source code: [here](../week-2/my-ccc-app/)); so I'll come up with another app idea, ideally involving at least a smart contract I write myself.

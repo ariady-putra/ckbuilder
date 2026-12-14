@@ -1,5 +1,6 @@
 key
 target/
+ckb-ai/
 
 # Dependencies
 node_modules/
