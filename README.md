@@ -1,6 +1,6 @@
 # ckbuilder
 
-A Builder Track repository documenting my weekly progress learning and developing on the [Nervos CKB](https://docs.nervos.org/) blockchain.
+A Builder Track repository documenting my weekly progress learning and developing on [Nervos CKB](https://docs.nervos.org/).
 
 ## About
 
@@ -8,11 +8,9 @@ This repository contains weekly reports, technical notes, proof of completed act
 
 ## Weekly Reports
 
-| Week | Report | Highlights |
-| --- | --- | --- |
-| 1 | [CKB fundamentals and first smart contract](./week-1/README.md) | DevNet setup, CKB concepts, JavaScript contracts, Lock and Type scripts |
-| 2 | [Hash locks, dApps, and CCC](./week-2/README.md) | Hash locks, CKB exercises, xUDT/DOB tokens, Fiber, and CCC dApp development |
-| 3 | [Script debugging and Spore NFTs](./week-3/README.md) | Debugging methodology, Spore full-cycle flows, Fiber node, and Perun |
+- Week 1: [CKB fundamentals and first smart contract](./week-1/README.md)
+- Week 2: [Hash locks, dApps, and CCC](./week-2/README.md)
+- Week 3: [Script debugging and Spore NFTs](./week-3/README.md)
 
 ## Repository Contents
 
