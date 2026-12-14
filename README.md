@@ -1,16 +1,30 @@
 # ckbuilder
 
-A Builder Track repository documenting my weekly progress learning and developing on the [Nervos CKB](https://docs.nervos.org/) blockchain.
+A Builder Track repository documenting weekly progress learning and developing on the [Nervos CKB](https://docs.nervos.org/) blockchain.
 
 ## About
 
 This repository contains weekly reports, technical notes, proof of completed activities, troubleshooting records, and hands-on CKB contract projects. It focuses on the CKB Cell model, script development, local and testnet deployment, and dApp development with CCC.
 
-## Weekly Reports
+## Progress
 
-- [Week 1: CKB fundamentals and first smart contract](./week-1/README.md)
-- [Week 2: Hash locks, dApps, and CCC](./week-2/README.md)
-- [Week 3: Script debugging and Spore NFTs](./week-3/README.md)
+| Week | Report | Highlights |
+| --- | --- | --- |
+| 1 | [CKB fundamentals and first smart contract](./week-1/README.md) | DevNet setup, CKB concepts, JavaScript contracts, Lock and Type scripts |
+| 2 | [Hash locks, dApps, and CCC](./week-2/README.md) | Hash locks, CKB exercises, xUDT/DOB tokens, Fiber, and CCC dApp development |
+| 3 | [Script debugging and Spore NFTs](./week-3/README.md) | Debugging methodology, Spore full-cycle flows, Fiber node, and Perun |
+
+The Week 2 CCC application is deployed at [ariady-ccc.web.app](https://ariady-ccc.web.app).
+
+## Getting Started
+
+The projects use a mix of Node.js/pnpm, Rust/Cargo, CKB CLI, and offCKB. Start with a weekly report, then open the README or source files in the project you want to run.
+
+- For JavaScript CKB contracts, prerequisites and commands are documented in [`week-1/hello-world/README.md`](./week-1/hello-world/README.md).
+- For the CCC web application, change into [`week-2/my-ccc-app/`](./week-2/my-ccc-app/) and use `pnpm install`, `pnpm dev`, and `pnpm build`.
+- For Rust contract work, use the project-specific `Makefile`, `Cargo.toml`, and shell scripts in each contract directory.
+
+No repository-wide setup script is required; the exercises are designed to be explored independently.
 
 ## Repository Contents
 
@@ -31,6 +45,7 @@ This repository contains weekly reports, technical notes, proof of completed act
 - [`week-3/`](./week-3/) — Script debugging, testing, and the Spore NFT protocol.
   - [`09-buggy-lock-script/`](./week-3/09-buggy-lock-script/) — Buggy lock script used to practice debugging and testing methodology.
   - [`assets/`](./week-3/assets/) — Screenshots and proof of completed exercises.
+  - [`fiber-node/`](./week-3/fiber-node/) — Configuration for a local Fiber node.
 
 ## Hands-on Topics
 
