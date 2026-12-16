@@ -1,0 +1,12 @@
+{
+  "cell_recipes": [
+    {
+      "name": "counter",
+      "tx_hash": "0x4d175abfce00b71461b6ed9bda78cb016a55eb83b776baf6ba39251956319a3a",
+      "index": 0,
+      "occupied_capacity": 2976000000000,
+      "data_hash": "0x4d42889940b478c39b4c523a64ce2f4ac81c27d478d5debead4c55e1bba79123"
+    }
+  ],
+  "dep_group_recipes": []
+}

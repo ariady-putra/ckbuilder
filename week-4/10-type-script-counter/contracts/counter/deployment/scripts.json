@@ -1,0 +1,21 @@
+{
+  "devnet": {
+    "counter": {
+      "codeHash": "0x4d42889940b478c39b4c523a64ce2f4ac81c27d478d5debead4c55e1bba79123",
+      "hashType": "data2",
+      "cellDeps": [
+        {
+          "cellDep": {
+            "outPoint": {
+              "txHash": "0x4d175abfce00b71461b6ed9bda78cb016a55eb83b776baf6ba39251956319a3a",
+              "index": 0
+            },
+            "depType": "code"
+          }
+        }
+      ]
+    }
+  },
+  "testnet": {},
+  "mainnet": {}
+}
