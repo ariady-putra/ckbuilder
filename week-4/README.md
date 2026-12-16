@@ -10,12 +10,12 @@
 
 ## Blockers
 
-1. I'm still struggling with transaction construction using `ckb_testtool` (Rust). [`test_counter_creation`](./10-type-script-counter/contracts/counter/tests/src/tests.rs#L58) runs successfully, but [`test_counter_destruction`](./10-type-script-counter/contracts/counter/tests/src/tests.rs#L90) fails with `find contract out point by data_hash`.
+1. I was struggling with transaction construction using `ckb_testtool` (Rust). I was creating unit tests for https://website-sooty-chi-72.vercel.app/lessons/10-type-script-counter in Rust, `test_counter_creation` (0 inputs - 1 output) runs successfully, but `test_counter_destruction` (1 input - 0 outputs) failed with `find contract out point by data_hash`.
 
 ## Solutions
 
-1. Unresolved yet.
+1. It turned out, `find contract out point by data_hash` message wasn't about the `type` script. I did not attach any `lock` script in the `input` cell. So the solution is to create an [`always_succeed`](./10-type-script-counter/contracts/counter/contracts/always_succeed/src/main.rs) lock-script and attach it to the input.
 
 ## On Progress
 
-- Ideating for a basic app. I've already built a [web-app](https://ariady-ccc.web.app) mentioned [above](#L51) (source code: [here](../week-2/my-ccc-app/)); so I'll come up with another app idea, ideally involving at least a smart contract I write myself.
+- Ideating for a basic app. I've already built a [web-app](https://ariady-ccc.web.app) (source code: [`week-2/my-ccc-app`](../week-2/my-ccc-app/)); so I'll come up with another app idea, ideally involving at least a smart contract I write myself.

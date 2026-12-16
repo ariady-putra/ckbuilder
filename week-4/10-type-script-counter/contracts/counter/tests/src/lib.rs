@@ -1,5 +1,6 @@
 use ckb_testtool::{
     ckb_error::Error,
+    ckb_script::{ScriptError, TransactionScriptError},
     ckb_types::{
         bytes::Bytes,
         core::{Cycle, TransactionView},
@@ -13,6 +14,9 @@ use std::str::FromStr;
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+mod negative_tests;
 
 // The exact same Loader code from capsule's template, except that
 // now we use MODE as the environment variable
@@ -109,4 +113,18 @@ pub fn verify_and_dump_failed_tx(
         std::fs::write(path, json).expect("write");
     }
     result
+}
+
+pub trait TxScriptError {
+    fn to_script_error(self) -> ScriptError;
+}
+
+impl TxScriptError for Error {
+    fn to_script_error(self) -> ScriptError {
+        let cause = self.cause().expect("error.cause should NOT be None");
+        let tx_script_error = cause
+            .downcast_ref::<TransactionScriptError>()
+            .expect("error.cause should be TransactionScriptError");
+        tx_script_error.script_error().clone()
+    }
 }
