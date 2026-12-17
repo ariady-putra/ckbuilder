@@ -1,0 +1,34 @@
+array Byte32 [byte; 32];    // 32-byte hash — used everywhere in CKB
+array Uint32 [byte; 4];     // 4-byte little-endian unsigned integer
+array Uint64 [byte; 8];     // 8-byte little-endian unsigned integer
+array Uint128 [byte; 16];   // 16-byte little-endian (for token balances)
+
+struct TokenInfo {
+    name:         Byte32,    // Token name, right-padded with 0x00
+    symbol:       Byte32,    // Token symbol, right-padded with 0x00
+    decimals:     byte,      // Decimal places (e.g., 8 for CKB)
+    total_supply: Uint128,   // Total supply in base units
+}
+
+vector Bytes <byte>;             // FixVec — byte string
+vector Byte32Vec <Byte32>;       // FixVec — list of hashes
+vector BytesVec <Bytes>;         // DynVec — list of byte strings
+vector TokenInfoVec <TokenInfo>; // FixVec — list of token info structs
+
+table TokenMetadata {
+    name:         Bytes,    // Variable-length name string
+    symbol:       Bytes,    // Variable-length symbol string
+    decimals:     byte,     // Fixed-size field in a dynamic table
+    total_supply: Uint128,  // Fixed-size field in a dynamic table
+    description:  Bytes,    // Optional description text
+    website:      Bytes,    // Optional website URL
+}
+
+option BytesOpt (Bytes);
+option TokenMetadataOpt (TokenMetadata);
+
+union TokenAction {
+    TransferRecord,   // item_id = 0
+    TokenMetadata,    // item_id = 1
+    Bytes,            // item_id = 2 (burn)
+}
