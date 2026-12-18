@@ -1,6 +1,8 @@
 use ckb_testtool::ckb_types::{bytes::Bytes, core::TransactionBuilder, packed::*, prelude::*};
 use ckb_testtool::context::Context;
 
+use crate::{to_bytes_left_padded, to_bytes_right_padded};
+
 // Include your tests here
 // See https://github.com/xxuejie/ckb-native-build-sample/blob/main/tests/src/tests.rs for more examples
 // generated unit test for contract molecule-demo
@@ -15,13 +17,26 @@ fn test_molecule_demo() {
         .build_script(&out_point, Bytes::from(vec![42]))
         .expect("script");
 
+    // prepare token
+    let token_name = to_bytes_right_padded("ABC Token", 32, 0);
+    let token_symbol = to_bytes_left_padded("ABC", 32, 0);
+    println!("token.symbol: {}", token_symbol.pack());
+    let token_decimals = [0];
+    let token_supply = u128::to_le_bytes(1);
+    let token_info = [
+        &token_name[..],
+        &token_symbol[..],
+        &token_decimals,
+        &token_supply[..],
+    ];
+
     // prepare cells
     let input_out_point = context.create_cell(
         CellOutput::new_builder()
             .capacity(1000)
             .lock(lock_script.clone())
             .build(),
-        Bytes::new(),
+        Bytes::from(token_info.concat()),
     );
     let input = CellInput::new_builder()
         .previous_output(input_out_point)

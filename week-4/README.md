@@ -18,12 +18,20 @@
 
      Source code: [here](./10-type-script-counter/contracts/counter/contracts/counter/src/main.rs)
 
-   - Lesson 11: Molecule Serialization
+   - Lesson 11: [Molecule Serialization](./11-molecule-serialization/)
      - installed `moleculec` via `cargo` as described [here](https://github.com/nervosnetwork/moleculec-es#usage)
        - `npm install -g moleculec-es` as instructed on the tutorial page is no longer working with the following [error message](./blockers/mol.md)
        - `molecule-es` executable is no longer available; available executable are: `moleculec`, `moleculec-c`, `moleculec-rust`, `moleculec-rust-lazy-reader`
          <img src="./assets/images/proofs/mol.png" />
      - Implemented `revert!` and `require!` macros, improving ergonomics when writing smart contracts.
+     - Rewrote [`molecule-types.ts`](./11-molecule-serialization/scripts/src/molecule-types.ts) using CCC (only for functions discusssed in the tutorial)
+       - `encode` - Encodes UTF-8 string to bytes
+       - `packByte32FromString` - Encodes UTF-8 string to 32-byte hex string
+       - `packTokenInfo` - Encodes token info object to bytes
+       - `packFixVec` - Encodes bytes to fix vec format
+       - `packDynVec` - Encodes fix vecs to dyn vec
+
+     Contract code: [here](./11-molecule-serialization/contracts/molecule-demo/contracts/molecule-demo/src/main.rs)
 
 ## Blockers
 

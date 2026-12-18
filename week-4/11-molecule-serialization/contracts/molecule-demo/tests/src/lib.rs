@@ -110,3 +110,17 @@ pub fn verify_and_dump_failed_tx(
     }
     result
 }
+
+pub fn to_bytes_left_padded(text: &str, size: usize, pad: u8) -> Vec<u8> {
+    let mut bytes = text.as_bytes().to_vec();
+    bytes.reverse();
+    bytes.resize(size, pad);
+    bytes.reverse();
+    bytes
+}
+
+pub fn to_bytes_right_padded(text: &str, size: usize, pad: u8) -> Vec<u8> {
+    let mut bytes = text.as_bytes().to_vec();
+    bytes.resize(size, pad);
+    bytes
+}

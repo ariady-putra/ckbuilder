@@ -6,12 +6,11 @@ use core::str::from_utf8;
 use ckb_std::{
     ckb_constants::Source,
     ckb_types::packed::Bytes,
-    high_level::{load_cell_data, load_script},
+    high_level::{load_cell_capacity, load_cell_data, load_script},
 };
 
 #[cfg(any(feature = "library", test))]
 extern crate alloc;
-use alloc::vec;
 use alloc::vec::Vec;
 
 #[cfg(not(any(feature = "library", test)))]
@@ -38,6 +37,7 @@ enum Error {
     InvalidDecimals,
     InvalidCellData,
     ZeroTotalSupply,
+    LoadDataFailed,
 }
 
 macro_rules! throw {
@@ -97,8 +97,6 @@ fn validate_cell_data_as_token_info(cell_data: &Vec<u8>) -> Result<TokenInfo<'_>
 }
 
 pub fn program_entry() -> i8 {
-    ckb_std::debug!("This is a sample contract!");
-
     // Step 1: Load the currently executing script to inspect its own args:
     let script = match load_script() {
         Ok(script) => script,
@@ -106,13 +104,14 @@ pub fn program_entry() -> i8 {
     };
     let args: Bytes = script.args();
     // args could specify the creator's address or other parameters
+    ckb_std::debug!("args.length: {}", args.len());
 
-    // Step 2: Iterate over all output cells in the script group and validate each one:
-    let mut output_index: usize = 0;
+    // Step 2: Iterate over all input cells in the script group and validate each one:
+    let mut input_index: usize = 0;
     loop {
-        let cell_data = match load_cell_data(output_index, Source::GroupOutput) {
+        let cell_data = match load_cell_data(input_index, Source::GroupInput) {
             Ok(data) => data,
-            Err(_) => break, // no more outputs in group
+            Err(_) => break, // no more inputs in group
         };
 
         // Step 3: Validate the TokenInfo layout using zero-copy field access:
@@ -124,11 +123,18 @@ pub fn program_entry() -> i8 {
             Ok(info) => info,
             Err(err) => throw!(err),
         };
-        ckb_std::debug!("token[{output_index}].name: {name}");
-        ckb_std::debug!("token[{output_index}].decimals: {decimals}");
-        ckb_std::debug!("token[{output_index}].supply: {supply}");
+        ckb_std::debug!("token[{input_index}].name: {name}");
+        ckb_std::debug!("token[{input_index}].decimals: {decimals}");
+        ckb_std::debug!("token[{input_index}].supply: {supply}");
 
-        output_index += 1;
+        // Step 4: Load the cell's capacity using the high-level API:
+        let capacity = match load_cell_capacity(input_index, Source::GroupInput) {
+            Ok(capacity) => capacity,
+            _ => throw!(Error::LoadDataFailed),
+        };
+        ckb_std::debug!("cell[{input_index}].capacity: {capacity}");
+
+        input_index += 1;
     }
 
     return OK;
