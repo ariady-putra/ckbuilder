@@ -90,10 +90,44 @@ const data = {
       address: "ckt1_0x1234567890abcdef", //  23 bytes
     },
   },
-};                                        //  46 bytes
+  seed: [1, 23, 456, 7890],               //   6 bytes
+  tags: ["token", "nft"],                 //   8 bytes
+  issuers: [
+    {
+      name: "Satoshi",                    //   7 bytes
+      address: "btc1_0x1234567890abcdef", //  23 bytes
+    },
+    {
+      name: "Vitalik",                    //   7 bytes
+      address: "eth1_0x1234567890abcdef", //  23 bytes
+    },
+  ],
+};                                        // 120 bytes
 
-console.log(JSON.stringify(data).length); // 146 bytes
-const encoded = encode(data);    //  70 bytes (70-46 = 24 bytes overhead)
+console.log(JSON.stringify(data).length); // 314 bytes
+const encoded = encode(data);    // 184 bytes (184-120 = 64 bytes overhead)
+
+const seedCount = ccc.numLeFromBytes(decode(encoded, 4).subarray(0, 2)) / 2n - 1n;
+const seed = [];
+for (let i = 0; i < seedCount; i++) {
+  seed.push(Number(ccc.numLeFromBytes(decode(encoded, 4, i))));
+}
+
+const tagsCount = ccc.numLeFromBytes(decode(encoded, 5).subarray(0, 2)) / 2n - 1n;
+const tags = [];
+for (let i = 0; i < tagsCount; i++) {
+  tags.push(ccc.bytesTo(decode(encoded, 5, i), "utf8"));
+}
+
+const issuersCount = ccc.numLeFromBytes(decode(encoded, 6).subarray(0, 2)) / 2n - 1n;
+const issuers = [];
+for (let i = 0; i < issuersCount; i++) {
+  issuers.push({
+    name: ccc.bytesTo(decode(encoded, 6, i, 0), "utf8"),
+    address: ccc.bytesTo(decode(encoded, 6, i, 1), "utf8"),
+  });
+}
+
 const decoded = {
   name: ccc.bytesTo(decode(encoded, 0), "utf8"),
   symbol: ccc.bytesTo(decode(encoded, 1), "utf8"),
@@ -106,23 +140,33 @@ const decoded = {
       address: ccc.bytesTo(decode(encoded, 3, 2, 1), "utf8"),
     },
   },
+  seed,
+  tags,
+  issuers,
 };
 
 console.log({ encoded, decoded });
 // {
-//   encoded: Uint8Array(70) [
-//      10,   0, 19,   0,  22,   0,  23,   0,  70,   0, 65, 66,
-//      67,  32, 84, 111, 107, 101, 110,  65,  66,  67,  0,  8,
-//       0,  10,  0,  11,   0,  47,   0, 210,   4,  65,  6,  0,
-//      13,   0, 36,   0,  77, 101, 108, 105, 115, 115, 97, 99,
-//     107, 116, 49,  95,  48, 120,  49,  50,  51,  52, 53, 54,
-//      55,  56, 57,  48,  97,  98,  99, 100, 101, 102
+//   encoded: Uint8Array(184) [
+//      16,   0,  25,   0,  28,  0,  29,   0, 76,   0,  92,   0,
+//     106,   0, 184,   0,  65, 66,  67,  32, 84, 111, 107, 101,
+//     110,  65,  66,  67,   0,  8,   0,  10,  0,  11,   0,  47,
+//       0, 210,   4,  65,   6,  0,  13,   0, 36,   0,  77, 101,
+//     108, 105, 115, 115,  97, 99, 107, 116, 49,  95,  48, 120,
+//      49,  50,  51,  52,  53, 54,  55,  56, 57,  48,  97,  98,
+//      99, 100, 101, 102,  10,  0,  11,   0, 12,   0,  14,   0,
+//      16,   0,   1,  23, 200,  1, 210,  30,  6,   0,  11,   0,
+//      14,   0, 116, 111,
+//     ... 84 more items
 //   ],
 //   decoded: {
 //     name: 'ABC Token',
 //     symbol: 'ABC',
 //     decimals: 0,
-//     metadata: { id: 1234, grade: 'A', owner: [Object] }
+//     metadata: { id: 1234, grade: 'A', owner: [Object] },
+//     seed: [ 1, 23, 456, 7890 ],
+//     tags: [ 'token', 'nft' ],
+//     issuers: [ [Object], [Object] ]
 //   }
 // }
 assert.deepEqual(decoded, data);
