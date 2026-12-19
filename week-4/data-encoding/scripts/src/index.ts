@@ -85,6 +85,33 @@ export function encode(data: Object): ccc.Bytes {
   );
 }
 
+export const headerLength =
+  (encoded: ccc.Bytes) =>
+    Number(ccc.numLeFromBytes(encoded.subarray(0, 2)));
+
+export function verifyMessageLength(encoded: ccc.Bytes) {
+  const h = headerLength(encoded);
+  return Number(ccc.numLeFromBytes(encoded.subarray(h - 2, h))) === encoded.length;
+}
+
+export const isEmpty =
+  (encoded: ccc.Bytes) =>
+    encoded.length >= 2 &&
+    encoded[0] === 2 &&
+    encoded[1] === 0;
+
+export const fieldCount =
+  (encoded: ccc.Bytes, fieldIndex: number) =>
+    Number(ccc.numLeFromBytes(decode(encoded, fieldIndex).subarray(0, 2)) / 2n - 1n);
+
+export const elementCount =
+  (encoded: ccc.Bytes, fieldIndex: number) =>
+    Number(ccc.numLeFromBytes(decode(encoded, fieldIndex).subarray(0, 2)) / 2n - 1n);
+
+export const arrayLength =
+  (encoded: ccc.Bytes, fieldIndex: number) =>
+    Number(ccc.numLeFromBytes(decode(encoded, fieldIndex).subarray(0, 2)) / 2n - 1n);
+
 export function decode(encoded: ccc.Bytes, ...fieldIndex: number[]): ccc.Bytes {
   const [curr, ...next] = fieldIndex;
 
@@ -98,6 +125,40 @@ export function decode(encoded: ccc.Bytes, ...fieldIndex: number[]): ccc.Bytes {
 
   return next.length ? decode(decoded, ...next) : decoded;
 }
+
+export const toString =
+  (decoded: ccc.Bytes) =>
+    ccc.bytesTo(decoded, "utf8");
+
+export const toBigint =
+  (decoded: ccc.Bytes) =>
+    ccc.numLeFromBytes(decoded);
+
+export const toNumber =
+  (decoded: ccc.Bytes) =>
+    Number(toBigint(decoded));
+
+export const toBoolean =
+  (decoded: ccc.Bytes) =>
+    toBigint(decoded) !== 0n;
+
+export const isNone =
+  (decoded: ccc.Bytes) =>
+    decoded.length === 2 &&
+    decoded[0] === 2 &&
+    decoded[1] === 0;
+
+export const isNull =
+  (decoded: ccc.Bytes) =>
+    decoded.length === 2 &&
+    decoded[0] === 2 &&
+    decoded[1] === 0;
+
+export const isUndefined =
+  (decoded: ccc.Bytes) =>
+    decoded.length === 2 &&
+    decoded[0] === 2 &&
+    decoded[1] === 0;
 
 const data = {
   name: "ABC Token",                      //   9 bytes
@@ -134,62 +195,48 @@ const data = {
 console.log(JSON.stringify(data).length); // 385 bytes
 const encoded = encode(data);    // 216 bytes (216-130 = 86 bytes overhead)
 
-const seedCount = ccc.numLeFromBytes(decode(encoded, 4).subarray(0, 2)) / 2n - 1n;
+console.log({
+  headerLength: headerLength(encoded),
+  messageLength: encoded.length,
+  verifyMessageLength: verifyMessageLength(encoded),
+  isEmpty: isEmpty(encoded),
+});
+
 const seed = [];
-for (let i = 0; i < seedCount; i++) {
-  seed.push(Number(ccc.numLeFromBytes(decode(encoded, 4, i))));
+for (let i = 0; i < elementCount(encoded, 4); i++) {
+  seed.push(toNumber(decode(encoded, 4, i)));
 }
 
-const tagsCount = ccc.numLeFromBytes(decode(encoded, 5).subarray(0, 2)) / 2n - 1n;
 const tags = [];
-for (let i = 0; i < tagsCount; i++) {
-  tags.push(ccc.bytesTo(decode(encoded, 5, i), "utf8"));
+for (let i = 0; i < elementCount(encoded, 5); i++) {
+  tags.push(toString(decode(encoded, 5, i)));
 }
 
-const issuersCount = ccc.numLeFromBytes(decode(encoded, 6).subarray(0, 2)) / 2n - 1n;
 const issuers = [];
-for (let i = 0; i < issuersCount; i++) {
+for (let i = 0; i < elementCount(encoded, 6); i++) {
   issuers.push({
     name: ccc.bytesTo(decode(encoded, 6, i, 0), "utf8"),
     address: ccc.bytesTo(decode(encoded, 6, i, 1), "utf8"),
   });
 }
 
-const isNone =
-  (decoded: ccc.Bytes) =>
-    decoded.length === 2 &&
-    decoded[0] === 2 &&
-    decoded[1] === 0;
-
-const isNull =
-  (decoded: ccc.Bytes) =>
-    decoded.length === 2 &&
-    decoded[0] === 2 &&
-    decoded[1] === 0;
-
-const isUndefined =
-  (decoded: ccc.Bytes) =>
-    decoded.length === 2 &&
-    decoded[0] === 2 &&
-    decoded[1] === 0;
-
 const decoded = {
-  name: ccc.bytesTo(decode(encoded, 0), "utf8"),
-  symbol: ccc.bytesTo(decode(encoded, 1), "utf8"),
-  decimals: Number(ccc.numLeFromBytes(decode(encoded, 2))),
+  name: toString(decode(encoded, 0)),
+  symbol: toString(decode(encoded, 1)),
+  decimals: toNumber(decode(encoded, 2)),
   metadata: {
-    id: Number(ccc.numLeFromBytes(decode(encoded, 3, 0))),
-    grade: ccc.bytesTo(decode(encoded, 3, 1), "utf8"),
+    id: toNumber(decode(encoded, 3, 0)),
+    grade: toString(decode(encoded, 3, 1)),
     owner: {
-      name: ccc.bytesTo(decode(encoded, 3, 2, 0), "utf8"),
-      address: ccc.bytesTo(decode(encoded, 3, 2, 1), "utf8"),
+      name: toString(decode(encoded, 3, 2, 0)),
+      address: toString(decode(encoded, 3, 2, 1)),
     },
   },
   seed,
   tags,
   issuers,
-  unique: ccc.numLeFromBytes(decode(encoded, 7)) !== 0n,
-  common: ccc.numLeFromBytes(decode(encoded, 8)) !== 0n,
+  unique: toBoolean(decode(encoded, 7)),
+  common: toBoolean(decode(encoded, 8)),
   null: isNull(decode(encoded, 9)) ? null : "Not NULL",
   undefined: isUndefined(decode(encoded, 10)) ? undefined : "Not UNDEFINED",
   none: isNone(decode(encoded, 11)) ? Option.none : Option.some(ccc.bytesTo(decode(encoded, 11, 0), "utf8")),
