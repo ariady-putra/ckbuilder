@@ -11,9 +11,14 @@ fn test_encoding() {
     let out_point = context.deploy_cell_by_name("encoding");
 
     // prepare scripts
-    let script_arg = vec![4, 0, 11, 0, 77, 101, 108, 105, 115, 115, 97];
+    let script_args = vec![
+        8, 0, 15, 0, 19, 0, 79, 0, 77, 101, 108, 105, 115, 115, 97, 210, 2, 150, 73, 12, 0, 14, 0,
+        16, 0, 27, 0, 35, 0, 60, 0, 2, 0, 2, 0, 8, 0, 9, 0, 10, 0, 11, 0, 65, 66, 67, 6, 0, 7, 0,
+        8, 0, 1, 122, 6, 0, 14, 0, 25, 0, 6, 0, 8, 0, 8, 0, 77, 1, 6, 0, 8, 0, 11, 0, 92, 17, 78,
+        47, 65,
+    ];
     let lock_script = context
-        .build_script(&out_point, Bytes::from(script_arg))
+        .build_script(&out_point, Bytes::from(script_args))
         .expect("script");
 
     // prepare cells

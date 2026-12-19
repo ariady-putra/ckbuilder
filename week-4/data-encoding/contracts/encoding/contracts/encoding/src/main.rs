@@ -28,9 +28,48 @@ pub fn program_entry() -> i8 {
     let args_raw_data = args.raw_data();
     ckb_std::debug!("args_raw_data: {:?}", &args_raw_data[..]);
 
-    let decoded = decode(&args_raw_data, &[0]);
-    if let Some(decoded) = decoded {
-        ckb_std::debug!("decoded: {:?}: {:?}", decoded, from_utf8(decoded));
+    let field_0 = decode(&args_raw_data, &[0]);
+    if let Some(decoded_field_0) = field_0 {
+        ckb_std::debug!(
+            "decoded_field_0: {:?}: {:?}",
+            decoded_field_0,
+            from_utf8(decoded_field_0)
+        );
+    }
+
+    let field_1 = decode(&args_raw_data, &[1]);
+    if let Some(decoded_field_1) = field_1 {
+        let len = decoded_field_1.len().min(16);
+        let mut buf = [0u8; 16];
+        buf[..len].copy_from_slice(&decoded_field_1[..len]);
+
+        ckb_std::debug!(
+            "decoded_field_1: {:?}: {:?}",
+            decoded_field_1,
+            u128::from_le_bytes(buf)
+        );
+    }
+
+    let field_2400 = decode(&args_raw_data, &[2, 4, 0, 0]);
+    if let Some(decoded_field_2400) = field_2400 {
+        let len = decoded_field_2400.len().min(8);
+        let mut buf = [0u8; 8];
+        buf[..len].copy_from_slice(&decoded_field_2400[..len]);
+
+        ckb_std::debug!(
+            "decoded_field_2400: {:?}: {:?}",
+            decoded_field_2400,
+            u64::from_le_bytes(buf)
+        );
+    }
+
+    let field_2411 = decode(&args_raw_data, &[2, 4, 1, 1]);
+    if let Some(decoded_field_2411) = field_2411 {
+        ckb_std::debug!(
+            "decoded_field_2411: {:?}: {:?}",
+            decoded_field_2411,
+            from_utf8(decoded_field_2411)
+        );
     }
 
     let cell_data = load_cell_data(0, Source::GroupInput).unwrap();
