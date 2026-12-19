@@ -1,0 +1,16 @@
+[workspace]
+members = [
+  "contracts/vm",
+  "contracts/simple-math",
+  "tests",
+]
+resolver = "2"
+
+[profile.release]
+opt-level = "s"        # optimize for size (vs "2" or "3" for speed)
+lto = true             # link-time optimization removes dead code
+codegen-units = 1      # allows more aggressive optimization
+panic = "abort"        # no unwinding support (shrinks binary, no-std safe)
+debug = 2
+overflow-checks = true
+strip = true           # strip debug symbols in release builds
