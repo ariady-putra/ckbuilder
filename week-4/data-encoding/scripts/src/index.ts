@@ -35,7 +35,7 @@ export function encode(data: Object): ccc.Bytes {
 
       case "object":
         {
-          const bytes: ccc.Bytes = encode(value);
+          const bytes = encode(value);
           const offset = bytes.length;
 
           fieldValues.push(bytes);
