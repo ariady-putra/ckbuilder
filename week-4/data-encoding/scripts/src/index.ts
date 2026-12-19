@@ -1,8 +1,9 @@
 import { ccc } from "@ckb-ccc/core";
 import * as assert from "node:assert";
+import * as Option from "./option";
 
 export function encode(data: Object): ccc.Bytes {
-  const values = Object.values(data);
+  const values = Object.values(data ?? []);
   const fieldCount = values.length;
   const headerLength = (fieldCount + 1) * 2;
 
@@ -33,9 +34,29 @@ export function encode(data: Object): ccc.Bytes {
           break;
         }
 
+      case "boolean":
+        {
+          const bytes = ccc.numLeToBytes(value ? 1 : 0);
+          const offset = bytes.length;
+
+          fieldValues.push(bytes);
+          offsets.push(offsets[offsets.length - 1] + offset);
+          break;
+        }
+
       case "object":
         {
           const bytes = encode(value);
+          const offset = bytes.length;
+
+          fieldValues.push(bytes);
+          offsets.push(offsets[offsets.length - 1] + offset);
+          break;
+        }
+
+      case "undefined":
+        {
+          const bytes = encode([]);
           const offset = bytes.length;
 
           fieldValues.push(bytes);
@@ -102,10 +123,16 @@ const data = {
       address: "eth1_0x1234567890abcdef", //  23 bytes
     },
   ],
-};                                        // 120 bytes
+  unique: true,                           //   1 byte
+  common: false,                          //   1 byte
+  null: null,                             //   0 bytes
+  undefined: undefined,                   //   0 bytes
+  none: Option.none,                      //   0 bytes
+  some: Option.some("<body />"),   //   8 bytes
+};                                        // 130 bytes
 
-console.log(JSON.stringify(data).length); // 314 bytes
-const encoded = encode(data);    // 184 bytes (184-120 = 64 bytes overhead)
+console.log(JSON.stringify(data).length); // 385 bytes
+const encoded = encode(data);    // 216 bytes (216-130 = 86 bytes overhead)
 
 const seedCount = ccc.numLeFromBytes(decode(encoded, 4).subarray(0, 2)) / 2n - 1n;
 const seed = [];
@@ -128,6 +155,24 @@ for (let i = 0; i < issuersCount; i++) {
   });
 }
 
+const isNone =
+  (decoded: ccc.Bytes) =>
+    decoded.length === 2 &&
+    decoded[0] === 2 &&
+    decoded[1] === 0;
+
+const isNull =
+  (decoded: ccc.Bytes) =>
+    decoded.length === 2 &&
+    decoded[0] === 2 &&
+    decoded[1] === 0;
+
+const isUndefined =
+  (decoded: ccc.Bytes) =>
+    decoded.length === 2 &&
+    decoded[0] === 2 &&
+    decoded[1] === 0;
+
 const decoded = {
   name: ccc.bytesTo(decode(encoded, 0), "utf8"),
   symbol: ccc.bytesTo(decode(encoded, 1), "utf8"),
@@ -143,6 +188,12 @@ const decoded = {
   seed,
   tags,
   issuers,
+  unique: ccc.numLeFromBytes(decode(encoded, 7)) === 1n,
+  common: ccc.numLeFromBytes(decode(encoded, 8)) === 1n,
+  null: isNull(decode(encoded, 9)) ? null : "Not NULL",
+  undefined: isUndefined(decode(encoded, 10)) ? undefined : "Not UNDEFINED",
+  none: isNone(decode(encoded, 11)) ? Option.none : Option.some(ccc.bytesTo(decode(encoded, 11, 0), "utf8")),
+  some: isNone(decode(encoded, 12)) ? Option.none : Option.some(ccc.bytesTo(decode(encoded, 12, 0), "utf8")),
 };
 
 console.log({ encoded, decoded });
