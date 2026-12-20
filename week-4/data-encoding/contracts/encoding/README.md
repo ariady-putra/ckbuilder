@@ -5,13 +5,15 @@
 
 ## Supported Types
 
-- String: UTF-8 bytes (e.g., `"text".as_bytes()`)
+- String: Byte representation (e.g., `"text".as_bytes()`)
 - Number: Byte representation (e.g., `1234u16.to_le_bytes()`)
-- Boolean: `[0u8]` for `False`, `[1u8]` for `True`
+- Boolean: Byte representation of `0u8` for `False`, `1u8` for `True`
 - Option:
   - `None`: An empty encoded sequence `encode(&[])`
   - `Some(x)`: An encoded sequence containing the value `encode(&[x_bytes])`
 - Array / Nested Object: Recursive call to `encode(&[...])`
+
+The encoder is type-agnostic and operates solely on opaque byte slices. Data type conversion is the responsibility of the consumer, not the decoder. The serialized data remains very compact by decoupling data types from the encoding.
 
 ## Example Data
 

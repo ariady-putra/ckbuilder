@@ -256,7 +256,7 @@
      [contract debug] [LAZY] 10000x loop_demo: Work cost 7 cycles
      ```
 
-2. Came up an alternative data-encoding serialization that is space efficient, and decoding is very cheap.
+2. Developed a lightweight data serialization format optimized for extreme space efficiency and low-cost decoding.
 
    ### Format Comparison
 
@@ -296,7 +296,7 @@
    assert.deepEqual(decoded, data);
    ```
 
-   Decoding complexity is `O(depth)`. For this flat record, each field is retrieved in `O(1)` because `depth = 1`.
+   Decoding complexity is $O(\text{depth})$. For this flat record, each field is retrieved in $O(1)$ because $\text{depth} = 1$.
 
    ```log
    [contract debug] decoded name: [67, 75, 66]: Ok("CKB")
