@@ -102,15 +102,15 @@ export const isEmpty =
 
 export const fieldCount =
   (encoded: ccc.Bytes, ...fieldIndex: number[]) =>
-    headerLength(decode(encoded, ...fieldIndex)) / 2 - 1;
+    headerLength(fieldIndex.length ? decode(encoded, ...fieldIndex) : encoded) / 2 - 1;
 
 export const elementCount =
   (encoded: ccc.Bytes, ...fieldIndex: number[]) =>
-    headerLength(decode(encoded, ...fieldIndex)) / 2 - 1;
+    headerLength(fieldIndex.length ? decode(encoded, ...fieldIndex) : encoded) / 2 - 1;
 
 export const arrayLength =
   (encoded: ccc.Bytes, ...fieldIndex: number[]) =>
-    headerLength(decode(encoded, ...fieldIndex)) / 2 - 1;
+    headerLength(fieldIndex.length ? decode(encoded, ...fieldIndex) : encoded) / 2 - 1;
 
 export function decode(encoded: ccc.Bytes, ...fieldIndex: number[]): ccc.Bytes {
   const [curr, ...next] = fieldIndex;
@@ -200,6 +200,7 @@ console.log({
   messageLength: encoded.length,
   verifyMessageLength: verifyMessageLength(encoded),
   isEmpty: isEmpty(encoded),
+  fieldCount: fieldCount(encoded),
 });
 
 const seed = [];
