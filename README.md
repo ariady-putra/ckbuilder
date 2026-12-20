@@ -11,6 +11,7 @@ This repository contains weekly reports, technical notes, proof of completed act
 - Week 1: [CKB fundamentals and first smart contract](./week-1/README.md)
 - Week 2: [Hash locks, dApps, and CCC](./week-2/README.md)
 - Week 3: [Script debugging and Spore NFTs](./week-3/README.md)
+- Week 4: [Type scripts, Molecule, and CKB-VM optimization](./week-4/README.md)
 
 ## Repository Contents
 
@@ -33,6 +34,13 @@ This repository contains weekly reports, technical notes, proof of completed act
   - [`assets/`](./week-3/assets/) — Screenshots and proof of completed exercises.
   - [`fiber-node/`](./week-3/fiber-node/) — Configuration for a local Fiber node.
 
+- [`week-4/`](./week-4/) — Type scripts, Molecule serialization, and CKB-VM cycle analysis.
+  - [`10-type-script-counter/`](./week-4/10-type-script-counter/) — Counter contract with secure arithmetic and improved error handling.
+  - [`11-molecule-serialization/`](./week-4/11-molecule-serialization/) — Molecule and TypeScript serialization experiments.
+  - [`12-ckb-vm-deep-dive/`](./week-4/12-ckb-vm-deep-dive/) — Rust compiler optimization and CKB-VM cycle-cost experiments.
+  - [`data-encoding/`](./week-4/data-encoding/) — Compact coordinate-based data encoding experiments.
+  - [`blockers/`](./week-4/blockers/) — Troubleshooting notes for transaction construction.
+
 ## Hands-on Topics
 
 - CKB Cell model and transaction structure
@@ -43,6 +51,9 @@ This repository contains weekly reports, technical notes, proof of completed act
 - Rust and JavaScript contract development
 - Script debugging, testing, and local DevNet deployment
 - Spore NFT mint, view, transfer, and burn flows
+- Type script counter and creation/update/destruction lifecycle testing
+- Molecule serialization and compact data encoding
+- CKB-VM cycle-cost measurement and Rust optimization behavior
 
 ## Technologies
 
