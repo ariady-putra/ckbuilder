@@ -3,11 +3,8 @@
 
 use core::str::from_utf8;
 
-use ckb_std::{
-    ckb_constants::Source,
-    high_level::{load_cell_data, load_script, load_witness},
-};
-use encoding::decode;
+use ckb_std::high_level::load_script;
+use encoding::{decode, estimate_cycle_costs};
 
 #[cfg(any(feature = "library", test))]
 extern crate alloc;
@@ -28,7 +25,8 @@ pub fn program_entry() -> i8 {
     let args_raw_data = args.raw_data();
     ckb_std::debug!("args_raw_data: {:?}", &args_raw_data[..]);
 
-    let field_0 = decode(&args_raw_data, &[0]);
+    ckb_std::debug!("");
+    let (cost_0, field_0) = estimate_cycle_costs(&|| decode(&args_raw_data, &[0]));
     if let Some(decoded_field_0) = field_0 {
         ckb_std::debug!(
             "decoded_field_0: {:?}: {:?}",
@@ -36,8 +34,10 @@ pub fn program_entry() -> i8 {
             from_utf8(decoded_field_0)
         );
     }
+    ckb_std::debug!("estimated_cycles_cost: {cost_0}");
 
-    let field_1 = decode(&args_raw_data, &[1]);
+    ckb_std::debug!("");
+    let (cost_1, field_1) = estimate_cycle_costs(&|| decode(&args_raw_data, &[1]));
     if let Some(decoded_field_1) = field_1 {
         let len = decoded_field_1.len().min(16);
         let mut buf = [0u8; 16];
@@ -49,8 +49,10 @@ pub fn program_entry() -> i8 {
             u128::from_le_bytes(buf)
         );
     }
+    ckb_std::debug!("estimated_cycles_cost: {cost_1}");
 
-    let field_2400 = decode(&args_raw_data, &[2, 4, 0, 0]);
+    ckb_std::debug!("");
+    let (cost_2400, field_2400) = estimate_cycle_costs(&|| decode(&args_raw_data, &[2, 4, 0, 0]));
     if let Some(decoded_field_2400) = field_2400 {
         let len = decoded_field_2400.len().min(8);
         let mut buf = [0u8; 8];
@@ -62,8 +64,10 @@ pub fn program_entry() -> i8 {
             u64::from_le_bytes(buf)
         );
     }
+    ckb_std::debug!("estimated_cycles_cost: {cost_2400}");
 
-    let field_2411 = decode(&args_raw_data, &[2, 4, 1, 1]);
+    ckb_std::debug!("");
+    let (cost_2411, field_2411) = estimate_cycle_costs(&|| decode(&args_raw_data, &[2, 4, 1, 1]));
     if let Some(decoded_field_2411) = field_2411 {
         ckb_std::debug!(
             "decoded_field_2411: {:?}: {:?}",
@@ -71,12 +75,13 @@ pub fn program_entry() -> i8 {
             from_utf8(decoded_field_2411)
         );
     }
+    ckb_std::debug!("estimated_cycles_cost: {cost_2411}");
 
-    let cell_data = load_cell_data(0, Source::GroupInput).unwrap();
-    ckb_std::debug!("cell_data: {:?}", cell_data);
+    // let cell_data = load_cell_data(0, Source::GroupInput).unwrap();
+    // ckb_std::debug!("cell_data: {:?}", cell_data);
 
-    let witness = load_witness(0, Source::GroupInput).unwrap();
-    ckb_std::debug!("witness: {:?}", witness);
+    // let witness = load_witness(0, Source::GroupInput).unwrap();
+    // ckb_std::debug!("witness: {:?}", witness);
 
     0
 }

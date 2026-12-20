@@ -110,3 +110,28 @@ pub fn verify_and_dump_failed_tx(
     }
     result
 }
+
+pub fn encode(field_vals: &[&[u8]]) -> Vec<u8> {
+    let field_cnt = field_vals.len();
+    let header_len = (field_cnt + 1) * 2;
+
+    let mut offsets = Vec::with_capacity(field_cnt + 1);
+    offsets.push(header_len);
+
+    for i in 0..field_cnt {
+        let offset = field_vals[i].len();
+        offsets.push(offsets.last().unwrap() + offset);
+    }
+
+    let message_len = *offsets.last().unwrap();
+    let mut encoded = Vec::with_capacity(message_len);
+    for offset in offsets {
+        let o = (offset as u16).to_le_bytes();
+        encoded.extend_from_slice(&o);
+    }
+    for val in field_vals {
+        encoded.extend_from_slice(val);
+    }
+
+    encoded
+}
