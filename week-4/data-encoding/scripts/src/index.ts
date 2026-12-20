@@ -1,5 +1,5 @@
 import { ccc } from "@ckb-ccc/core";
-import * as assert from "node:assert";
+import * as Assert from "node:assert";
 import * as Option from "./option";
 
 export function encode(data: Object): ccc.Bytes {
@@ -87,11 +87,11 @@ export function encode(data: Object): ccc.Bytes {
 
 export const headerLength =
   (encoded: ccc.Bytes) =>
-    Number(ccc.numLeFromBytes(encoded.subarray(0, 2)));
+    toNumber(encoded.subarray(0, 2));
 
 export function verifyMessageLength(encoded: ccc.Bytes) {
   const h = headerLength(encoded);
-  return Number(ccc.numLeFromBytes(encoded.subarray(h - 2, h))) === encoded.length;
+  return encoded.length === toNumber(encoded.subarray(h - 2, h));
 }
 
 export const isEmpty =
@@ -101,16 +101,16 @@ export const isEmpty =
     encoded[1] === 0;
 
 export const fieldCount =
-  (encoded: ccc.Bytes, fieldIndex: number) =>
-    Number(ccc.numLeFromBytes(decode(encoded, fieldIndex).subarray(0, 2)) / 2n - 1n);
+  (encoded: ccc.Bytes, ...fieldIndex: number[]) =>
+    headerLength(decode(encoded, ...fieldIndex)) / 2 - 1;
 
 export const elementCount =
-  (encoded: ccc.Bytes, fieldIndex: number) =>
-    Number(ccc.numLeFromBytes(decode(encoded, fieldIndex).subarray(0, 2)) / 2n - 1n);
+  (encoded: ccc.Bytes, ...fieldIndex: number[]) =>
+    headerLength(decode(encoded, ...fieldIndex)) / 2 - 1;
 
 export const arrayLength =
-  (encoded: ccc.Bytes, fieldIndex: number) =>
-    Number(ccc.numLeFromBytes(decode(encoded, fieldIndex).subarray(0, 2)) / 2n - 1n);
+  (encoded: ccc.Bytes, ...fieldIndex: number[]) =>
+    headerLength(decode(encoded, ...fieldIndex)) / 2 - 1;
 
 export function decode(encoded: ccc.Bytes, ...fieldIndex: number[]): ccc.Bytes {
   const [curr, ...next] = fieldIndex;
@@ -118,10 +118,10 @@ export function decode(encoded: ccc.Bytes, ...fieldIndex: number[]): ccc.Bytes {
   const b = curr * 2;
   const e = (curr + 1) * 2;
 
-  const begin = ccc.numLeFromBytes(encoded.subarray(b, b + 2));
-  const end = ccc.numLeFromBytes(encoded.subarray(e, e + 2));
+  const begin = toNumber(encoded.subarray(b, b + 2));
+  const end = toNumber(encoded.subarray(e, e + 2));
 
-  const decoded = encoded.subarray(Number(begin), Number(end));
+  const decoded = encoded.subarray(begin, end);
 
   return next.length ? decode(decoded, ...next) : decoded;
 }
@@ -215,8 +215,8 @@ for (let i = 0; i < elementCount(encoded, 5); i++) {
 const issuers = [];
 for (let i = 0; i < elementCount(encoded, 6); i++) {
   issuers.push({
-    name: ccc.bytesTo(decode(encoded, 6, i, 0), "utf8"),
-    address: ccc.bytesTo(decode(encoded, 6, i, 1), "utf8"),
+    name: toString(decode(encoded, 6, i, 0)),
+    address: toString(decode(encoded, 6, i, 1)),
   });
 }
 
@@ -239,8 +239,8 @@ const decoded = {
   common: toBoolean(decode(encoded, 8)),
   null: isNull(decode(encoded, 9)) ? null : "Not NULL",
   undefined: isUndefined(decode(encoded, 10)) ? undefined : "Not UNDEFINED",
-  none: isNone(decode(encoded, 11)) ? Option.none : Option.some(ccc.bytesTo(decode(encoded, 11, 0), "utf8")),
-  some: isNone(decode(encoded, 12)) ? Option.none : Option.some(ccc.bytesTo(decode(encoded, 12, 0), "utf8")),
+  none: isNone(decode(encoded, 11)) ? Option.none : Option.some(toString(decode(encoded, 11, 0))),
+  some: isNone(decode(encoded, 12)) ? Option.none : Option.some(toString(decode(encoded, 12, 0))),
 };
 
 console.log({ encoded, decoded });
@@ -273,4 +273,4 @@ console.log({ encoded, decoded });
 //     some: [ '<body />' ]
 //   }
 // }
-assert.deepEqual(decoded, data);
+Assert.deepEqual(decoded, data);
