@@ -3,6 +3,16 @@
 - Encoder: [`encode`](./tests/src/lib.rs#L114)
 - Decoder: [`decode`](./contracts/encoding/src/lib.rs#L25)
 
+## Supported Types
+
+- String: UTF-8 bytes (e.g., `"text".as_bytes()`)
+- Number: Byte representation (e.g., `1234u16.to_le_bytes()`)
+- Boolean: `[0u8]` for `False`, `[1u8]` for `True`
+- Option:
+  - `None`: An empty encoded sequence `encode(&[])`
+  - `Some(x)`: An encoded sequence containing the value `encode(&[x_bytes])`
+- Array / Nested Object: Recursive call to `encode(&[...])`
+
 ## Example Data
 
 ```json

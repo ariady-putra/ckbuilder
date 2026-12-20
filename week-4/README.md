@@ -24,7 +24,7 @@
        - `molecule-es` executable is no longer available; available executable are: `moleculec`, `moleculec-c`, `moleculec-rust`, `moleculec-rust-lazy-reader`
          <img src="./assets/images/proofs/mol.png" />
      - Implemented `revert!` and `require!` macros, improving ergonomics when writing smart contracts.
-     - Rewrote [`molecule-types.ts`](./11-molecule-serialization/scripts/src/molecule-types.ts) using CCC (only for functions discusssed in the tutorial)
+     - Rewrote [`molecule-types.ts`](./11-molecule-serialization/scripts/src/molecule-types.ts) using CCC (only for functions discussed in the tutorial)
        - `encode` - Encodes UTF-8 string to bytes
        - `packByte32FromString` - Encodes UTF-8 string to 32-byte hex string
        - `packTokenInfo` - Encodes token info object to bytes
@@ -312,7 +312,7 @@
    [contract debug] estimated cost: 76 cycles
    ```
 
-   This shows that all four lookups cost 76 cycles, regardless of field position or value length.
+   This shows that all four lookups cost the same amount of cycles, regardless of field position or value length.
    The equal cost demonstrates direct coordinate-based lookup rather than scanning earlier fields.
 
    Source code: [here](./data-encoding/)
