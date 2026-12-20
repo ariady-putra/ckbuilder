@@ -116,7 +116,7 @@
 
      What I got instead:
 
-     ```
+     ```log
      [contract debug] 100x loop_demo: accumulator: 4950
      [contract debug] 1000x loop_demo: accumulator: 499500
      [contract debug] 10000x loop_demo: accumulator: 49995000
@@ -148,7 +148,7 @@
 
      Now when I ran the test again, it shows:
 
-     ```
+     ```log
      [contract debug] 100x loop_demo: accumulator: 2425
      [contract debug] 1000x loop_demo: accumulator: 249250
      [contract debug] 10000x loop_demo: accumulator: 24992500
@@ -212,7 +212,7 @@
 
      Now we're finally getting the expected cycle costs:
 
-     ```
+     ```log
      [contract debug] 100x loop_demo: accumulator: 2425
      [contract debug] 1000x loop_demo: accumulator: 249250
      [contract debug] 10000x loop_demo: accumulator: 24992500
@@ -244,7 +244,7 @@
 
      The optimization kicks back in:
 
-     ```
+     ```log
      [contract debug] 100x loop_demo: accumulator: 4950
      [contract debug] 1000x loop_demo: accumulator: 499500
      [contract debug] 10000x loop_demo: accumulator: 49995000
@@ -256,9 +256,66 @@
      [contract debug] [LAZY] 10000x loop_demo: Work cost 7 cycles
      ```
 
-2. Came up an alternative data-encoding algorithm that is space efficient, and decoding is very cheap. Source code: [here](./data-encoding/)
+2. Came up an alternative data-encoding serialization that is space efficient, and decoding is very cheap.
 
-   TODO: Elaborate
+   ### Format Comparison
+
+   Sample data:
+
+   ```json
+   { "name": "CKB", "symbol": "CKB", "decimals": 8, "totalSupply": 33600000000 }
+   ```
+
+   (Molecule vs JSON vs Protobuf source: [here](https://website-sooty-chi-72.vercel.app/lessons/11-molecule-serialization))
+
+   | Format            | Size      | Canonical | Zero-copy | Schema    |
+   | ----------------- | --------- | --------- | --------- | --------- |
+   | JSON              | ~80 bytes | No        | No        | Implicit  |
+   | Protobuf          | ~35 bytes | No        | Partial   | .proto    |
+   | Molecule (struct) | 81 bytes  | Yes       | Yes       | .mol      |
+   | my approach       | 22 bytes  | No        | Yes       | Agreement |
+
+   ```ts
+   const data = { name: "CKB", symbol: "CKB", decimals: 8, totalSupply: 33600000000 };
+
+   const encoded = encode(data);
+   console.log(encoded);
+   // Uint8Array(22) [
+   //   10,  0, 13,  0, 16,   0,  17,
+   //    0, 22,  0, 67, 75,  66,  67,
+   //   75, 66,  8,  0, 80, 183, 210,
+   //    7
+   // ]
+
+   const decoded = {
+     name: toString(decode(encoded, 0)),
+     symbol: toString(decode(encoded, 1)),
+     decimals: toNumber(decode(encoded, 2)),
+     totalSupply: toNumber(decode(encoded, 3)),
+   };
+   assert.deepEqual(decoded, data);
+   ```
+
+   Decoding complexity is `O(depth)`. For this flat record, each field is retrieved in `O(1)` because `depth = 1`.
+
+   ```log
+   [contract debug] decoded name: [67, 75, 66]: Ok("CKB")
+   [contract debug] estimated cost: 76 cycles
+   [contract debug]
+   [contract debug] decoded symbol: [67, 75, 66]: Ok("CKB")
+   [contract debug] estimated cost: 76 cycles
+   [contract debug]
+   [contract debug] decoded decimals: [8]: 8
+   [contract debug] estimated cost: 76 cycles
+   [contract debug]
+   [contract debug] decoded totalSupply: [0, 80, 183, 210, 7, 0, 0, 0]: 33600000000
+   [contract debug] estimated cost: 76 cycles
+   ```
+
+   This shows that all four lookups cost 76 cycles, regardless of field position or value length.
+   The equal cost demonstrates direct coordinate-based lookup rather than scanning earlier fields.
+
+   Source code: [here](./data-encoding/)
 
 ## Blockers
 
