@@ -13,7 +13,7 @@
      - **Security**: Replaced raw arithmetic with `checked_sub` to explicitly prevent underflow vulnerability.
      - **Maintainability**:
        - Replaced error number constants with `#[repr(i8)] enum Error` for type-safe error handling
-       - Implemented `throw!` macro, improving ergonomics when writing smart contracts
+       - Implemented `throw!` macro, improving ergonomic when writing smart contracts
      - **Robustness**: Refined the `match` logic for **Creation**/**Update**/**Destruction** flows
 
      Source code: [here](./10-type-script-counter/contracts/counter/contracts/counter/src/main.rs)
@@ -21,9 +21,9 @@
    - Lesson 11: [Molecule Serialization](./11-molecule-serialization/)
      - installed `moleculec` via `cargo` as described [here](https://github.com/nervosnetwork/moleculec-es#usage)
        - `npm install -g moleculec-es` as instructed on the tutorial page is no longer working with the following [error message](./blockers/mol.md)
-       - `molecule-es` executable is no longer available; available executable are: `moleculec`, `moleculec-c`, `moleculec-rust`, `moleculec-rust-lazy-reader`
+       - `molecule-es` executable is no longer available; available executables are: `moleculec`, `moleculec-c`, `moleculec-rust`, `moleculec-rust-lazy-reader`
          <img src="./assets/images/proofs/mol.png" />
-     - Implemented `revert!` and `require!` macros, improving ergonomics when writing smart contracts.
+     - Implemented `revert!` and `require!` macros, improving ergonomic when writing smart contracts.
      - Rewrote [`molecule-types.ts`](./11-molecule-serialization/scripts/src/molecule-types.ts) using CCC (only for functions discussed in the tutorial)
        - `encode` - Encodes UTF-8 string to bytes
        - `packByte32FromString` - Encodes UTF-8 string to 32-byte hex string
@@ -66,7 +66,7 @@
      strip = true           # strip debug symbols in release builds
      ```
 
-     My utility function to estimate cycle costs:
+     And my utility function to estimate cycle costs:
 
      ```rs
      pub fn estimate_cycle_costs<Any>(f: &(dyn Fn() -> Any + 'static)) -> (u64, Any) {
@@ -210,7 +210,7 @@
      ckb_std::debug!("[LAZY] 10000x loop_demo: Work cost {} cycles", cost);
      ```
 
-     Now we're finally getting the expected cycle costs:
+     Now we finally get the expected cycle costs:
 
      ```log
      [contract debug] 100x loop_demo: accumulator: 2425
