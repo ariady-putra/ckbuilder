@@ -90,6 +90,15 @@
 
    Source code: [here](../week-4/data-encoding/)
 
+2. Started ["Phase 3: Token Standards & Composability"](https://website-sooty-chi-72.vercel.app/lessons)
+   - Lesson 13: xUDT: [Fungible Tokens](../week-2/my-ccc-app/src/utils/token.ts)
+
+     This refreshes what I've learned in [Week-2](https://ariady-ccc.web.app)
+
+   - TODO: Lesson 14: Spore: NFTs on CKB
+
+     Another refresher.
+
 ## Blockers
 
 1. TODO
