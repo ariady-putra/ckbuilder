@@ -1,0 +1,103 @@
+# Builder Track Weekly Report - Week 5
+
+- **Name:** Ariady Putra
+- **Submitted On:** 28-Dec-2026
+
+## Milestones
+
+1. Optimized the space efficiency of my proposed data serialization format further, while maintaining low decoding cost.
+
+   ### Format Comparison
+
+   Sample data:
+
+   ```json
+   { "name": "CKB", "symbol": "CKB", "decimals": 8, "totalSupply": 33600000000 }
+   ```
+
+   (Molecule vs JSON vs Protobuf comparison source: [here](https://website-sooty-chi-72.vercel.app/lessons/11-molecule-serialization))
+
+   | Format            | Size      | Canonical | Zero-copy | Schema    |
+   | ----------------- | --------- | --------- | --------- | --------- |
+   | JSON              | ~80 bytes | No        | No        | Implicit  |
+   | Protobuf          | ~35 bytes | No        | Partial   | .proto    |
+   | Molecule (struct) | 81 bytes  | Yes       | Yes       | .mol      |
+   | before            | 22 bytes  | No        | Yes       | Agreement |
+   | after             | 18 bytes  | No        | Yes       | Agreement |
+
+   ```ts
+   const data = { name: "CKB", symbol: "CKB", decimals: 8, totalSupply: 33600000000 };
+
+   const encoded = encode(data);
+   console.log(encoded);
+   // before:
+   // Uint8Array(22) [
+   //   10,  0, 13,  0, 16,   0,  17,
+   //    0, 22,  0, 67, 75,  66,  67,
+   //   75, 66,  8,  0, 80, 183, 210,
+   //    7
+   // ]
+
+   // after:
+   // Uint8Array(18) [
+   //    1,   6,   9, 12, 13, 18, 67,
+   //   75,  66,  67, 75, 66,  8,  0,
+   //   80, 183, 210,  7
+   // ]
+
+   const decoded = {
+     name: toString(decode(encoded, 0)),
+     symbol: toString(decode(encoded, 1)),
+     decimals: toNumber(decode(encoded, 2)),
+     totalSupply: toNumber(decode(encoded, 3)),
+   };
+   assert.deepEqual(decoded, data);
+   ```
+
+   #### Before
+
+   ```log
+   [contract debug] decoded name: [67, 75, 66]: Ok("CKB")
+   [contract debug] estimated cost: 76 cycles
+   [contract debug]
+   [contract debug] decoded symbol: [67, 75, 66]: Ok("CKB")
+   [contract debug] estimated cost: 76 cycles
+   [contract debug]
+   [contract debug] decoded decimals: [8]: 8
+   [contract debug] estimated cost: 76 cycles
+   [contract debug]
+   [contract debug] decoded totalSupply: [0, 80, 183, 210, 7]: 33600000000
+   [contract debug] estimated cost: 76 cycles
+   ```
+
+   #### After
+
+   ```log
+   [contract debug] decoded name: [67, 75, 66]: Ok("CKB")
+   [contract debug] estimated cost: 78 cycles
+   [contract debug]
+   [contract debug] decoded symbol: [67, 75, 66]: Ok("CKB")
+   [contract debug] estimated cost: 78 cycles
+   [contract debug]
+   [contract debug] decoded decimals: [8]: 8
+   [contract debug] estimated cost: 78 cycles
+   [contract debug]
+   [contract debug] decoded totalSupply: [0, 80, 183, 210, 7]: 33600000000
+   [contract debug] estimated cost: 78 cycles
+   ```
+
+   Decoding complexity remains $O(\text{depth})$. For this flat record, each field is retrieved in $O(1)$ because $\text{depth} = 1$.
+
+   Source code: [here](../week-4/data-encoding/)
+
+## Blockers
+
+1. TODO
+
+## Solutions
+
+1. TODO
+
+## On Progress
+
+- Ideating for a basic app. I'm planning to build a book publishing dApp inspired by ["Introduction to CKB development"](https://www.youtube.com/watch?v=qteVuDGQbTc) video.

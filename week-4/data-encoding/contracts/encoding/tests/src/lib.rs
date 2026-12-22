@@ -113,21 +113,45 @@ pub fn verify_and_dump_failed_tx(
 
 pub fn encode(field_vals: &[&[u8]]) -> Vec<u8> {
     let field_cnt = field_vals.len();
-    let header_len = (field_cnt + 1) * 2;
+    let mut field_lens = Vec::with_capacity(field_cnt);
+    let mut total_len = 0;
+
+    for i in 0..field_cnt {
+        let field_len = field_vals[i].len();
+        field_lens.push(field_len);
+        total_len += field_len;
+    }
+
+    let mut byte_scheme = 1;
+    let mut header_len;
+    loop {
+        header_len = 1 + (field_cnt + 1) * byte_scheme;
+
+        if header_len + total_len < 256_usize.pow(byte_scheme as u32) {
+            break;
+        } else {
+            byte_scheme += 1;
+        }
+
+        if byte_scheme >= 8 {
+            // due to riscv64imac-unknown-none-elf usize limit
+            panic!("Too large to encode!");
+        }
+    }
 
     let mut offsets = Vec::with_capacity(field_cnt + 1);
     offsets.push(header_len);
 
-    for i in 0..field_cnt {
-        let offset = field_vals[i].len();
-        offsets.push(offsets.last().unwrap() + offset);
+    for field_len in field_lens {
+        offsets.push(offsets.last().unwrap() + field_len);
     }
 
-    let message_len = *offsets.last().unwrap();
-    let mut encoded = Vec::with_capacity(message_len);
+    let mut encoded = Vec::with_capacity(1 + offsets.len() * byte_scheme + total_len);
+    encoded.push(byte_scheme as u8);
     for offset in offsets {
-        let o = (offset as u16).to_le_bytes();
-        encoded.extend_from_slice(&o);
+        for i in 0..byte_scheme {
+            encoded.push(((offset >> (i * 8)) & 0xFF) as u8);
+        }
     }
     for val in field_vals {
         encoded.extend_from_slice(val);

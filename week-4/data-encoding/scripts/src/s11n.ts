@@ -3,10 +3,10 @@ import { ccc } from "@ckb-ccc/core";
 export function encode(data: Object): ccc.Bytes {
   const values = Object.values(data ?? []);
   const fieldCount = values.length;
-  const headerLength = (fieldCount + 1) * 2;
 
   const fieldValues = [];
-  const offsets = [headerLength];
+  const fieldLengths = [];
+  let totalLength = 0;
 
   for (const value of values) {
     const typeOfValue = typeof value;
@@ -14,10 +14,9 @@ export function encode(data: Object): ccc.Bytes {
       case "string":
         {
           const bytes = ccc.bytesFrom(value, "utf8");
-          const offset = bytes.length;
-
           fieldValues.push(bytes);
-          offsets.push(offsets[offsets.length - 1] + offset);
+          fieldLengths.push(bytes.length);
+          totalLength += bytes.length;
           break;
         }
 
@@ -25,40 +24,36 @@ export function encode(data: Object): ccc.Bytes {
       case "bigint":
         {
           const bytes = ccc.numLeToBytes(value);
-          const offset = bytes.length;
-
           fieldValues.push(bytes);
-          offsets.push(offsets[offsets.length - 1] + offset);
+          fieldLengths.push(bytes.length);
+          totalLength += bytes.length;
           break;
         }
 
       case "boolean":
         {
           const bytes = ccc.numLeToBytes(value ? 1 : 0);
-          const offset = bytes.length;
-
           fieldValues.push(bytes);
-          offsets.push(offsets[offsets.length - 1] + offset);
+          fieldLengths.push(bytes.length);
+          totalLength += bytes.length;
           break;
         }
 
       case "object":
         {
           const bytes = encode(value);
-          const offset = bytes.length;
-
           fieldValues.push(bytes);
-          offsets.push(offsets[offsets.length - 1] + offset);
+          fieldLengths.push(bytes.length);
+          totalLength += bytes.length;
           break;
         }
 
       case "undefined":
         {
           const bytes = encode([]);
-          const offset = bytes.length;
-
           fieldValues.push(bytes);
-          offsets.push(offsets[offsets.length - 1] + offset);
+          fieldLengths.push(bytes.length);
+          totalLength += bytes.length;
           break;
         }
 
@@ -74,34 +69,62 @@ export function encode(data: Object): ccc.Bytes {
     }
   }
 
+  let byteScheme = 1;
+  let headerLength = 0;
+  while (true) {
+    headerLength = 1 + (fieldCount + 1) * byteScheme;
+    if (headerLength + totalLength < 256 ** byteScheme) break;
+    else byteScheme++;
+    if (byteScheme >= 256) throw new Error(
+      "Unsupported data size",
+      {
+        cause: { data, size: totalLength }
+      }
+    );
+  }
+
+  const offsets = fieldLengths.reduce(
+    (offsets, fieldLength) => {
+      offsets.push(offsets[offsets.length - 1] + fieldLength);
+      return offsets;
+    },
+    [headerLength],
+  );
+
   return ccc.bytesConcat(
+    [byteScheme],
     ...offsets.map(
       (offset) =>
-        ccc.numLeToBytes(offset, 2)
+        ccc.numLeToBytes(offset, byteScheme)
     ),
     ...fieldValues,
   );
 }
 
-export const headerLength =
-  (encoded: ccc.Bytes) =>
-    toNumber(encoded.subarray(0, 2));
+export function headerLength(encoded: ccc.Bytes) {
+  const [byteScheme] = encoded;
+  return toNumber(encoded.subarray(1, 1 + byteScheme));
+}
 
 export function verifyMessageLength(encoded: ccc.Bytes) {
+  const [byteScheme] = encoded;
   const h = headerLength(encoded);
-  return encoded.length === toNumber(encoded.subarray(h - 2, h));
+  return encoded.length === toNumber(encoded.subarray(h - byteScheme, h));
 }
 
 //#region Encoded data utils
-export const isEmpty =
-  (encoded: ccc.Bytes) =>
-    encoded.length >= 2 &&
-    encoded[0] === 2 &&
-    encoded[1] === 0;
+export function isEmpty(encoded: ccc.Bytes) {
+  const [byteScheme, a, ...z] = encoded;
+  return encoded.length >= 1 + byteScheme &&
+    a === 1 + byteScheme &&
+    z.every((v) => !v);
+}
 
-export const fieldCount =
-  (encoded: ccc.Bytes, ...fieldIndex: number[]) =>
-    headerLength(fieldIndex.length ? decode(encoded, ...fieldIndex) : encoded) / 2 - 1;
+export function fieldCount(encoded: ccc.Bytes, ...fieldIndex: number[]) {
+  const decoded = fieldIndex.length ? decode(encoded, ...fieldIndex) : encoded;
+  const [byteScheme] = decoded;
+  return (headerLength(decoded) - 1) / byteScheme - 1;
+}
 
 export const elementCount = fieldCount;
 export const arrayLength = elementCount;
@@ -110,11 +133,13 @@ export const arrayLength = elementCount;
 export function decode(encoded: ccc.Bytes, ...fieldIndex: number[]): ccc.Bytes {
   const [curr, ...next] = fieldIndex;
 
-  const b = curr * 2;
-  const e = (curr + 1) * 2;
+  const [byteScheme] = encoded;
 
-  const begin = toNumber(encoded.subarray(b, b + 2));
-  const end = toNumber(encoded.subarray(e, e + 2));
+  const b = 1 + curr * byteScheme;
+  const e = 1 + (curr + 1) * byteScheme;
+
+  const begin = toNumber(encoded.subarray(b, b + byteScheme));
+  const end = toNumber(encoded.subarray(e, e + byteScheme));
 
   const decoded = encoded.subarray(begin, end);
 
@@ -122,6 +147,15 @@ export function decode(encoded: ccc.Bytes, ...fieldIndex: number[]): ccc.Bytes {
 }
 
 //#region Decoded data utils
+export function isNull(decoded: ccc.Bytes) {
+  const [byteScheme, a, ...z] = decoded;
+  return decoded.length === 1 + byteScheme &&
+    a === 1 + byteScheme &&
+    z.every((v) => !v);
+}
+
+export const isUndefined = isNull;
+
 export const toString =
   (decoded: ccc.Bytes) =>
     ccc.bytesTo(decoded, "utf8");
@@ -137,12 +171,4 @@ export const toNumber =
 export const toBoolean =
   (decoded: ccc.Bytes) =>
     toBigint(decoded) !== 0n;
-
-export const isNull =
-  (decoded: ccc.Bytes) =>
-    decoded.length === 2 &&
-    decoded[0] === 2 &&
-    decoded[1] === 0;
-
-export const isUndefined = isNull;
 //#endregion

@@ -21,17 +21,17 @@ const map = [
 
 const encoded = encode(map);
 console.log(encoded);
-// Uint8Array(34) [
-//    14,  0,  18,   0,  24,   0,  28,   0,  29,
-//     0, 33,   0,  34,   0, 107, 101, 121,  49,
-//   118, 97, 108, 117, 101,  49, 107, 101, 121,
-//    50,  2, 107, 101, 121,  51,   1
+// Uint8Array(28) [
+//     1,   8,  12,  18,  22, 23,  27,  28,
+//   107, 101, 121,  49, 118, 97, 108, 117,
+//   101,  49, 107, 101, 121, 50,   2, 107,
+//   101, 121,  51,   1
 // ]
 
 const decoded: [string, any][] = [];
-for (let i = 0; i < elementCount(encoded); i += 2) {
-  const key = toString(decode(encoded, i));
-  const val = decode(encoded, i + 1);
+for (let i = 0; i < elementCount(encoded);) {
+  const key = toString(decode(encoded, i++));
+  const val = decode(encoded, i++);
   decoded.push([key, val]);
 }
 

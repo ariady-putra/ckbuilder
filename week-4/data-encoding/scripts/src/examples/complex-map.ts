@@ -56,6 +56,26 @@ const complexMap = {
           "eth1_0x1234567890abcdef",
         ],
       },
+      {
+        keys: [
+          "name",
+          "address",
+        ],
+        values: [
+          "Nakamoto",
+          "btc2_0x1234567890abcdef",
+        ],
+      },
+      {
+        keys: [
+          "name",
+          "address",
+        ],
+        values: [
+          "Buterin",
+          "eth2_0x1234567890abcdef",
+        ],
+      },
     ],
     [1, 23, 456, 7890],
   ],
@@ -123,6 +143,14 @@ assert.deepEqual(
     new Map([
       ["name", "Vitalik"],
       ["address", "eth1_0x1234567890abcdef"],
+    ]),
+    new Map([
+      ["name", "Nakamoto"],
+      ["address", "btc2_0x1234567890abcdef"],
+    ]),
+    new Map([
+      ["name", "Buterin"],
+      ["address", "eth2_0x1234567890abcdef"],
     ]),
   ],
 );
