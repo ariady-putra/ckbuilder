@@ -14,13 +14,13 @@
    The header structure becomes as follows:
 
    ```
-   [byte-scheme][offset-0][offset-1]..repeat..[offset-last]
+   Header: [byte-scheme][offset-0][offset-1]..repeat..[offset-last]
    ```
 
    Concrete example:
 
    ```
-   [1, 6, 9, 12, 13, 18]
+   Header: [1, 6, 9, 12, 13, 18]
    ```
 
    This means:
@@ -31,7 +31,7 @@
    Another example:
 
    ```
-   [2, 5, 0, 12, 0, .., ..]
+   Header: [2, 5, 0, 12, 0, .., ..]
    ```
 
    This means:
