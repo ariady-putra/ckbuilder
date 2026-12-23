@@ -95,9 +95,20 @@
 
      This refreshes what I've learned in [Week-2](https://ariady-ccc.web.app)
 
-   - TODO: Lesson 14: Spore: NFTs on CKB
+   - Lesson 14: [Spore: NFTs on CKB](../week-2/my-ccc-app/src/utils/nft.ts)
 
-     Another refresher.
+     Another refresher. But there's still a new information I just discovered, the list of supported content types:
+     - `text`: `plain` (UTF-8 text) and `markdown` (for markdown-formatted text)
+     - `image`: `png`, `jpg`/`jpeg`, `svg+xml`, `gif`
+     - `audio`: `mp3`
+     - `video`: `mp4`
+     - `application`: `json` and `lua` script
+     - `model`: `obj` (3D model)
+
+     The `application/lua` type is especially noteworthy. By storing Lua scripts as Spore content, developers can create **Programmable Digital Objects** (DOBs) whose behavior is defined entirely onchain. A Lua DOB can have rules for how it _levels up_, what it displays based on time or other onchain state, or even interact with other DOBs.
+     - minted a Lua Interactive DOB (tx_hash: [`0x409eae8c320ed1becee8621cb147f63c90802e281dca7a1c8c0731b66489e8cb`](https://testnet.explorer.nervos.org/transaction/0x409eae8c320ed1becee8621cb147f63c90802e281dca7a1c8c0731b66489e8cb))
+
+   - TODO: Lesson 15: Omnilock: Universal Lock Script
 
 ## Blockers
 
