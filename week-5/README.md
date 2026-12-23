@@ -5,7 +5,7 @@
 
 ## Milestones
 
-1. Optimized the space efficiency of my proposed data serialization format further, while maintaining low decoding cost.
+1. Optimized the space efficiency of my proposed data serialization format further, while maintaining zero-copy and low decoding cost.
    The reduction in the encoded data size is achieved by introducing **adaptive offset byte size**.
 
    ### Adaptive Offset Byte Size
