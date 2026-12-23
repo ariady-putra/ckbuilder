@@ -59,6 +59,10 @@
    }
    ```
 
+   **NOTES**:
+   - [TypeScript encoder](../week-4/data-encoding/scripts/src/s11n.ts#L78) supports byte-scheme up until ${256}^{255}$ (until the memory blows)
+   - [Rust encoder](../week-4/data-encoding/contracts/encoding/tests/src/lib.rs#L136) supports byte-scheme up until ${256}^{7}$ (~72petabyte message including the header)
+
    ### Format Comparison
 
    Sample data:
