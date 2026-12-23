@@ -6,6 +6,58 @@
 ## Milestones
 
 1. Optimized the space efficiency of my proposed data serialization format further, while maintaining low decoding cost.
+   The reduction in the encoded data size is achieved by introducing **adaptive offset byte size**.
+
+   ### Adaptive Offset Byte Size
+
+   Adaptive offset byte size allows different parts of the object to use the smallest possible _byte-scheme_ to determine the size of each offset-byte.
+   The header structure becomes as follows:
+
+   ```
+   [byte-scheme][offset-0][offset-1]..repeat..[offset-last]
+   ```
+
+   Concrete example:
+
+   ```
+   [1, 6, 9, 12, 13, 18]
+   ```
+
+   This means:
+   - `[1]`: byte-scheme 1 (offset byte size for this group is 1-byte)
+   - `[6, 9, ..]`: the boundary offsets/indices of each item in the group
+   - `[.., 18]`: `[18]` is the last item end-bound, which also serves as the total message length of this group
+
+   Another example:
+
+   ```
+   [2, 5, 0, 12, 0, .., ..]
+   ```
+
+   This means:
+   - `[2]`: byte-scheme 2 (offset byte size for this group is 2-byte)
+   - `[5, 0]`: the start index of the first item is $\text{numLeFromBytes}([5,0]) = {5}$
+
+   The implication is that the root object might be byte-scheme 2 while nested objects with short length use byte-scheme 1.
+   For example:
+
+   ```json
+   { // Header with byte-scheme:2 [2, c1, c1, c2, c2, .., ..]
+     "parent": "Large root object",
+     "children": [
+       { // Header with byte-scheme:1 [1, n, t, l]
+         "name": "Child 1", // [n..t]
+         "ticker": "CLD1",  // [t..l]
+       },
+       ...,
+       { // Header with byte-scheme:1 [1, n, t, l]
+         "name": "Child Z", // [n..t]
+         "ticker": "CLDZ",  // [t..l]
+       },
+     ],
+     ...,
+   }
+   ```
 
    ### Format Comparison
 
