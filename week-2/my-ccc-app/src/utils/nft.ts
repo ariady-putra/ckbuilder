@@ -10,6 +10,22 @@ export type NFT = {
   immortal: boolean;
 };
 
+// const luaScript = `
+// -- This Lua script defines an interactive DOB
+// -- The DOB's displayed properties change based on block number
+// 
+// local block_num = ckb.load_block_number()
+// local age = math.floor(block_num / 1000)
+// 
+// return {
+//   name = (age % 2 == 0) "♂ Crystal" or "♀ Crystal",
+//   age = age,
+//   size = math.min(age * 10, 100),
+//   color = (age % 2 == 0) and "#3a86ff" or "#ff6b6b",
+//   description = "A crystal that pulses with each 1000 blocks on CKB"
+// }
+// `;
+
 export async function mint({ signer, nft }: {
   signer: ccc.Signer;
   nft: NFT;
@@ -29,10 +45,19 @@ export async function mint({ signer, nft }: {
   const { tx, id: sporeId } = await createSpore({
     signer,
     data: {
+      //#region Plain UTF-8 text
       // contentType: "text/plain",
       // content: new TextEncoder().encode(nft.name),
+      //#endregion
+
+      //#region Lua script
+      // contentType: "application/lua",
+      // content: new TextEncoder().encode(luaScript),
+      //#endregion
+
       contentType: `image/jpg;immortal=${nft.immortal}`,
       content: await image.arrayBuffer(),
+
       clusterId,
     },
     clusterMode: "lockProxy",
