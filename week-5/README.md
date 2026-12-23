@@ -38,7 +38,7 @@
    - `[2]`: byte-scheme 2 (offset byte size for this group is 2-byte)
    - `[5, 0]`: the start index of the first item is $\text{numLeFromBytes}([5,0]) = {5}$
 
-   The implication is that the root object might be byte-scheme 2 while nested objects with short length use byte-scheme 1.
+   The implication is that the root object might use a larger byte-scheme while nested objects with short length use a smaller byte-scheme.
    For example:
 
    ```json
