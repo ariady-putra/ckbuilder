@@ -6,7 +6,7 @@ export function encode(data: Object): ccc.Bytes {
 
   const fieldValues = [];
   const fieldLengths = [];
-  let totalLength = 0;
+  let totalLength = 0n;
 
   for (const value of values) {
     const typeOfValue = typeof value;
@@ -16,7 +16,7 @@ export function encode(data: Object): ccc.Bytes {
           const bytes = ccc.bytesFrom(value, "utf8");
           fieldValues.push(bytes);
           fieldLengths.push(bytes.length);
-          totalLength += bytes.length;
+          totalLength += BigInt(bytes.length);
           break;
         }
 
@@ -26,7 +26,7 @@ export function encode(data: Object): ccc.Bytes {
           const bytes = ccc.numLeToBytes(value);
           fieldValues.push(bytes);
           fieldLengths.push(bytes.length);
-          totalLength += bytes.length;
+          totalLength += BigInt(bytes.length);
           break;
         }
 
@@ -35,7 +35,7 @@ export function encode(data: Object): ccc.Bytes {
           const bytes = ccc.numLeToBytes(value ? 1 : 0);
           fieldValues.push(bytes);
           fieldLengths.push(bytes.length);
-          totalLength += bytes.length;
+          totalLength += BigInt(bytes.length);
           break;
         }
 
@@ -44,7 +44,7 @@ export function encode(data: Object): ccc.Bytes {
           const bytes = encode(value);
           fieldValues.push(bytes);
           fieldLengths.push(bytes.length);
-          totalLength += bytes.length;
+          totalLength += BigInt(bytes.length);
           break;
         }
 
@@ -53,7 +53,7 @@ export function encode(data: Object): ccc.Bytes {
           const bytes = encode([]);
           fieldValues.push(bytes);
           fieldLengths.push(bytes.length);
-          totalLength += bytes.length;
+          totalLength += BigInt(bytes.length);
           break;
         }
 
@@ -73,7 +73,7 @@ export function encode(data: Object): ccc.Bytes {
   let headerLength = 0;
   while (true) {
     headerLength = 1 + (fieldCount + 1) * byteScheme;
-    if (headerLength + totalLength < 256 ** byteScheme) break;
+    if (BigInt(headerLength) + totalLength < 256n ** BigInt(byteScheme)) break;
     else byteScheme++;
     if (byteScheme >= 256) throw new Error(
       "Unsupported data size",
