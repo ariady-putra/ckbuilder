@@ -60,8 +60,8 @@
    ```
 
    **NOTES**:
-   - [TypeScript encoder](../week-4/data-encoding/scripts/src/s11n.ts#L78) supports up until **byte-scheme**:`255` (maximum message length: ${256}^{255}$, ~${10}^{584}$ quettabytes including the header)
-   - [Rust encoder](../week-4/data-encoding/contracts/encoding/tests/src/lib.rs#L136) supports up until **byte-scheme**:`7` (maximum message length: ${256}^{7}$, ~${72}$ petabytes including the header)
+   - [TypeScript encoder](../week-4/data-encoding/scripts/src/s11n.ts#L78) supports up until **byte-scheme**:`255` (maximum message length: ${256}^{255}$, $\sim{10}^{584}$ quettabytes including the header)
+   - [Rust encoder](../week-4/data-encoding/contracts/encoding/tests/src/lib.rs#L136) supports up until **byte-scheme**:`7` (maximum message length: ${256}^{7}$, $\sim{72}$ petabytes including the header)
 
    ### Format Comparison
 
