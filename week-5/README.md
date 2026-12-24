@@ -5,7 +5,7 @@
 
 ## Milestones
 
-1. Optimized the space efficiency of my proposed data serialization format further, while maintaining zero-copy and low decoding cost.
+1. Optimized the space efficiency of my proposed data serialization format further, while maintaining zero-copy and near-instant decoding.
    The reduction in the encoded data size is achieved by introducing **adaptive offset byte size**.
 
    ### Adaptive Offset Byte Size
@@ -60,8 +60,8 @@
    ```
 
    **NOTES**:
-   - [TypeScript encoder](../week-4/data-encoding/scripts/src/s11n.ts#L78) supports up until **byte-scheme**:`255` (maximum message length: ${256}^{255}$, ~until the memory blows)
-   - [Rust encoder](../week-4/data-encoding/contracts/encoding/tests/src/lib.rs#L136) supports up until **byte-scheme**:`7` (maximum message length: ${256}^{7}$, ~72petabyte including the header)
+   - [TypeScript encoder](../week-4/data-encoding/scripts/src/s11n.ts#L78) supports up until **byte-scheme**:`255` (maximum message length: ${256}^{255}$, ~${10}^{584}$ quettabytes including the header)
+   - [Rust encoder](../week-4/data-encoding/contracts/encoding/tests/src/lib.rs#L136) supports up until **byte-scheme**:`7` (maximum message length: ${256}^{7}$, ~${72}$ petabytes including the header)
 
    ### Format Comparison
 
@@ -153,7 +153,7 @@
 
    - Lesson 14: [Spore: NFTs on CKB](../week-2/my-ccc-app/src/utils/nft.ts)
 
-     Another refresher. But there's still a new information I just discovered, the list of supported content types:
+     Another refresher. But there's still some new information I just discovered, the list of supported content types:
      - `text`: `plain` (UTF-8 text) and `markdown` (for markdown-formatted text)
      - `image`: `png`, `jpg`/`jpeg`, `svg+xml`, `gif`
      - `audio`: `mp3`
@@ -164,15 +164,86 @@
      The `application/lua` type is especially noteworthy. By storing Lua scripts as Spore content, developers can create **Programmable Digital Objects** (DOBs) whose behavior is defined entirely onchain. A Lua DOB can have rules for how it _levels up_, what it displays based on time or other onchain state, or even interact with other DOBs.
      - minted a Lua Interactive DOB (tx_hash: [`0x409eae8c320ed1becee8621cb147f63c90802e281dca7a1c8c0731b66489e8cb`](https://testnet.explorer.nervos.org/transaction/0x409eae8c320ed1becee8621cb147f63c90802e281dca7a1c8c0731b66489e8cb))
 
-   - TODO: Lesson 15: Omnilock: Universal Lock Script
+   - Lesson 15: Omnilock: [Universal Lock Script](./15-omnilock-wallet)
+
+     Nervos CKB's Omnilock Universal Script is very interesting to me because for each user address on blockchains with supported verification logic, there's already a CKB Address _reserved_ for them.
+
+   - TODO: Lesson 16: Composability Patterns
 
 ## Blockers
 
-1. TODO
+1. This is probably not really a blocker, but the tutorial's **Building Omnilock Addresses** from Ethereum addresses section gives a different CKB Address compared to `@ckb-ccc/connector-react`'s Recommended Address.
+   1. My Ethereum Address: `0x5ddF56f5C3BAc23B9527F42b420B5A73690A3D37`
+   2. As per tutorial:
+      ```ts
+      // Mode 0x01: Ethereum user
+      const lockScript = {
+        codeHash: "0xf329effd1c475a2978453c8600e1eaf0bc2087ee093c3ee64cc96ec6847752cb",
+        hashType: "type",
+        args: "0x01" + "5ddF56f5C3BAc23B9527F42b420B5A73690A3D37",
+        //    ^^^^^ flag: Ethereum mode
+        //         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ ETH address (20 bytes)
+      };
+      ```
+   3. `ccc.Address.fromScript.toString` gives me `ckt1qrejnmlar3r452tcg57gvq8patctcgy8acync0hxfnyka35ywafvkqqpth04dawrhtprh9f87s45yz66wd5s50fhqvxd8f` (98 characters)
+   4. `@ckb-ccc/connector-react`'s Recommended Address is `ckt1qrejnmlar3r452tcg57gvq8patctcgy8acync0hxfnyka35ywafvkqgjth04dawrhtprh9f87s45yz66wd5s50fhqqhvzz3f` (100 characters)
+   5. Deprecated address format from [testnet.explorer.nervos.org](https://testnet.explorer.nervos.org/address/ckt1qnejnmlar3r452tcg57gvq8patctcgy8acync0hxfnyka35ywafvkyjamat0tsa6cgae2fl59dpqkknndy9r6dcqcwxghf) is `ckt1qnejnmlar3r452tcg57gvq8patctcgy8acync0hxfnyka35ywafvkyjamat0tsa6cgae2fl59dpqkknndy9r6dcqcwxghf` (98 characters, same length as the tutorial's method but still a different address)
+   6. If I extract the `args` of the Recommended Address in point #4,
+      ```ts
+      // @ckb-ccc/connector-react.signer.getRecommendedAddress()
+      ccc.Address.fromString("ckt1qrejnmlar3r452tcg57gvq8patctcgy8acync0hxfnyka35ywafvkqgjth04dawrhtprh9f87s45yz66wd5s50fhqqhvzz3f", client).then(console.log);
+      // e {
+      //   script: B {
+      //     codeHash: '0xf329effd1c475a2978453c8600e1eaf0bc2087ee093c3ee64cc96ec6847752cb',
+      //     hashType: 'type',
+      //     args: '0x125ddf56f5c3bac23b9527f42b420b5a73690a3d3700'
+      //   },
+      //   prefix: 'ckt'
+      // }
+      ```
+      it's `0x125ddf56f5c3bac23b9527f42b420b5a73690a3d3700` (46 characters) vs tutorial's `0x015ddF56f5C3BAc23B9527F42b420B5A73690A3D37` (44 characters). There are 2 differences:
+      - the prefix (`0x12` vs tutorial's Ethereum Auth Mode: `0x01`)
+      - the postfix (`00` vs tutorial's no postfix)
+   7. However, if I put the `args` value from `ccc.Address.fromString(RecommendedAddress)`:
+      ```ts
+      const lockScript = {
+        codeHash: "0xf329effd1c475a2978453c8600e1eaf0bc2087ee093c3ee64cc96ec6847752cb",
+        hashType: "type",
+        args: "0x125ddf56f5c3bac23b9527f42b420b5a73690a3d3700",
+      };
+      const address = ccc.Address.fromScript(lockScript, client);
+      console.log(`${address}`);
+      ```
+      I get `ckt1qrejnmlar3r452tcg57gvq8patctcgy8acync0hxfnyka35ywafvkqqjth04dawrhtprh9f87s45yz66wd5s50fhqqxg9920` (100 characters, same length as the "new" address format but it's still not the same address as the recommended address)
+   8. `args` combinations I've tried:
+      - `0x01` + `eth_address` (44 characters, same as tutorial's method):
+
+        `ckt1qrejnmlar3r452tcg57gvq8patctcgy8acync0hxfnyka35ywafvkqqpth04dawrhtprh9f87s45yz66wd5s50fhqvxd8f` (98 characters)
+
+      - `0x12` + `eth_address` + `00` (46 characters, the `args` from `ccc.Address.fromString(RecommendedAddress)`):
+
+        `ckt1qrejnmlar3r452tcg57gvq8patctcgy8acync0hxfnyka35ywafvkqqjth04dawrhtprh9f87s45yz66wd5s50fhqqxg9920` (100 characters)
+
+      - `0x01` + `eth_address` + `00` (46 characters):
+
+        `ckt1qrejnmlar3r452tcg57gvq8patctcgy8acync0hxfnyka35ywafvkqqpth04dawrhtprh9f87s45yz66wd5s50fhqq2mxf24` (100 characters)
+
+      - `0x12` + `eth_address` (44 characters):
+
+        `ckt1qrejnmlar3r452tcg57gvq8patctcgy8acync0hxfnyka35ywafvkqqjth04dawrhtprh9f87s45yz66wd5s50fhft8ylq` (98 characters)
+
+      None gives me `ckt1qrejnmlar3r452tcg57gvq8patctcgy8acync0hxfnyka35ywafvkqgjth04dawrhtprh9f87s45yz66wd5s50fhqqhvzz3f` (`@ckb-ccc/connector-react`'s Recommended Address). However, I notice the following pattern from those addresses, `ckt1qrejnmlar3r452tcg57gvq8patctcgy8acync0hxfnyka35ywafvkq--th04dawrhtprh9f87s45yz66wd5s50fhqq------`:
+      - they all start with `ckt1qrejnmlar3r452tcg57gvq8patctcgy8acync0hxfnyka35ywafvkq` (except the deprecated address format from the explorer)
+      - there's 2 varying characters _separator_, and then all 100-character addresses continue with `th04dawrhtprh9f87s45yz66wd5s50fhqq` (including `@ckb-ccc/connector-react`'s Recommended Address)
+      - and they all end with 6 characters checksum
+
+   Source code: [here](./15-omnilock-wallet/scripts/src/index.ts)
 
 ## Solutions
 
-1. TODO
+1. I'm not sure how to properly calculate CKB address from script from Ethereum's address, maybe the tutorial is outdated? In any case, `@ckb-ccc/connector-react`'s Recommended Address works as demonstrated by the [ccc-app](https://ariady-ccc.web.app) demo from [Week-2](../week-2/my-ccc-app/).
+
+   The 2 uniform parts regardless of slight bech-32 differences between those addresses (`ckt1qrejnmlar3r452tcg57gvq8patctcgy8acync0hxfnyka35ywafvkq`--`th04dawrhtprh9f87s45yz66wd5s50fhqq`) reminds me of Cardano's payment-part and staking-part of an address, but I don't think this is the case for Nervos because there's no staking-part component in a CKB Address. It's just an interesting pattern I noticed.
 
 ## On Progress
 
