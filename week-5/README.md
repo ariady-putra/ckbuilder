@@ -60,8 +60,8 @@
    ```
 
    **NOTES**:
-   - [TypeScript encoder](../week-4/data-encoding/scripts/src/s11n.ts#L78) supports up until **byte-scheme**:`255` (maximum message length: ${256}^{255}$, $\sim{10}^{584}$ quettabytes including the header)
-   - [Rust encoder](../week-4/data-encoding/contracts/encoding/tests/src/lib.rs#L136) supports up until **byte-scheme**:`7` (maximum message length: ${256}^{7}$, $\sim{72}$ petabytes including the header)
+   - [TypeScript encoder](../week-4/data-encoding/scripts/src/s11n.ts#L78) supports up until **byte-scheme**:`255` (maximum message length: ${256}^{255}$, ~until the memory blows)
+   - [Rust encoder](../week-4/data-encoding/contracts/encoding/tests/src/lib.rs#L136) supports up until **byte-scheme**:`7` (maximum message length: ${256}^{7}$, ~72petabytes including the header)
 
    ### Format Comparison
 
@@ -168,7 +168,13 @@
 
      Nervos CKB's Omnilock Universal Script is very interesting to me because for each user address on blockchains with supported verification logic, there's already a CKB Address _reserved_ for them.
 
-   - TODO: Lesson 16: Composability Patterns
+   - Lesson 16: [Composability Patterns](https://website-sooty-chi-72.vercel.app/lessons/16-composability-patterns)
+
+     Other than the key considerations mentioned in the article, probably I just want to share about the importance of designing your dApp around ["UTxO Contention"](https://web.archive.org/web/20250907123528/https://www.mlabs.city/blog/common-plutus-security-vulnerabilities#9.utxocontention).
+     Very relevant for any UTxO Model blockchains.
+     Based on my experience, it's worth it to spend enough time designing the transaction flows before writing a single contract.
+
+   - TODO: Lesson 17: Cell Management Strategies
 
 ## Blockers
 
