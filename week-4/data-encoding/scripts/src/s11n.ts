@@ -114,10 +114,11 @@ export function verifyMessageLength(encoded: ccc.Bytes) {
 
 //#region Encoded data utils
 export function isEmpty(encoded: ccc.Bytes) {
-  const [byteScheme, a, ...z] = encoded;
-  return encoded.length >= 1 + byteScheme &&
-    a === 1 + byteScheme &&
-    z.every((v) => !v);
+  const [byteScheme, h] = encoded;
+  const l = headerLength(encoded);
+
+  return encoded.length >= 1 + byteScheme && h === 1 + byteScheme &&
+    encoded.subarray(2, l).every((v) => !v);
 }
 
 export function fieldCount(encoded: ccc.Bytes, ...fieldIndex: number[]) {
