@@ -146,7 +146,7 @@
 
    Source code: [here](../week-4/data-encoding/)
 
-2. Started ["Phase 3: Token Standards & Composability"](https://website-sooty-chi-72.vercel.app/lessons)
+2. Finished ["Phase 3: Token Standards & Composability"](https://website-sooty-chi-72.vercel.app/lessons)
    - Lesson 13: xUDT: [Fungible Tokens](../week-2/my-ccc-app/src/utils/token.ts)
 
      This refreshes what I've learned in [Week-2](https://ariady-ccc.web.app)
@@ -174,7 +174,13 @@
      Very relevant for any UTxO Model blockchains.
      Based on my experience, it's worth it to spend enough time designing the transaction flows before writing a single contract.
 
-   - TODO: Lesson 17: Cell Management Strategies
+   - Lesson 17: [Cell Management Strategies](https://website-sooty-chi-72.vercel.app/lessons/17-cell-management)
+
+     Discovered that, "_CKB transactions have a maximum serialized size (~512 KB)_". This explains the ~500 KB limit when I experimented with [NFTs](../week-2/my-ccc-app/src/utils/nft.ts).
+
+3. TODO: Revisit Molecule Serialization
+   - https://docs-new.nervos.org/docs/script/js/js-api-molecule#using-coremol
+   - https://docs.nervos.org/docs/serialization/ccc-molecule
 
 ## Blockers
 
