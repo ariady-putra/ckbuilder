@@ -178,9 +178,9 @@
 
      Discovered that, "_CKB transactions have a maximum serialized size (~512 KB)_". This explains the ~500 KB limit when I experimented with [NFTs](../week-2/my-ccc-app/src/utils/nft.ts).
 
-3. TODO: Revisit Molecule Serialization
-   - https://docs-new.nervos.org/docs/script/js/js-api-molecule#using-coremol
-   - https://docs.nervos.org/docs/serialization/ccc-molecule
+3. Revisiting Molecule Serialization
+   - [`@ckb-js-std/core::mol`](https://docs-new.nervos.org/docs/script/js/js-api-molecule#using-coremol)
+   - TODO: https://docs.nervos.org/docs/serialization/ccc-molecule
 
 ## Blockers
 
@@ -251,11 +251,54 @@
 
    Source code: [here](./15-omnilock-wallet/scripts/src/index.ts)
 
+2. I'm having difficulties with [`@ckb-js-std/core::mol`](https://docs-new.nervos.org/docs/script/js/js-api-molecule#using-coremol):
+   1. The correct package name is [`@ckb-js-std/core`](https://www.npmjs.com/package/@ckb-js-std/core), not `@ckb-js-std/core::mol`
+   2. The code from the [docs](https://docs-new.nervos.org/docs/script/js/js-api-molecule#using-coremol):
+
+      ```ts
+      @mol.codec(
+        mol.table({ ... }),
+      )
+      export class AccountBookData extends mol.Entity.Base<AccountBookDataLike, AccountBookData>() {
+        constructor(...) { super(); }
+
+        static from(op: AccountBookDataLike): AccountBookData {
+          if (op instanceof AccountBookData) return op;
+
+          return new AccountBookData(
+            op.proof,
+            BigInt(op.totalIncomeUdt),
+            optionToNum(op.withdrawnUdt), // Error: Cannot find name 'optionToNum'.
+          );
+        }
+      }
+      ```
+
+      - `optionToNum`, Error: Cannot find name `optionToNum`.
+
+      I have searched GitHub for `AccountBookDataLike` and only found: [Nervos docs website `.mdx` file](https://github.com/search?q=AccountBookDataLike&type=code). The same page as the tutorial.
+
+   3. I replaced `optionToNum(op.withdrawnUdt)` with `null` to pass the type-checker, and I tried to run [`index.ts`](./core-mol/src/index.ts):
+
+      ```ts
+      const data = AccountBookData.from({ proof: ArrayBuffer.prototype, totalIncomeUdt: 0 });
+      const encoded = AccountBookData.encode(data);
+      console.log({ data, encoded });
+      ```
+
+      both with `pnpm` and `yarn`, got Error: Cannot find package `@ckb-js-std/bindings`.
+
+      I have then installed `@ckb-js-std/bindings`, but the `ERR_MODULE_NOT_FOUND` persists.
+
+      The full error message is: [here](./blockers/core-mol.md)
+
 ## Solutions
 
 1. I'm not sure how to properly calculate CKB address from script from Ethereum's address, maybe the tutorial is outdated? In any case, `@ckb-ccc/connector-react`'s Recommended Address works as demonstrated by the [ccc-app](https://ariady-ccc.web.app) demo from [Week-2](../week-2/my-ccc-app/).
 
    The 2 uniform parts regardless of slight bech-32 differences between those addresses (`ckt1qrejnmlar3r452tcg57gvq8patctcgy8acync0hxfnyka35ywafvkq`--`th04dawrhtprh9f87s45yz66wd5s50fhqq`) reminds me of Cardano's payment-part and staking-part of an address, but I don't think this is the case for Nervos because there's no staking-part component in a CKB Address. It's just an interesting pattern I noticed.
+
+2. I'm going to try `@ckb-ccc/core`'s `mol` tomorrow.
 
 ## On Progress
 
