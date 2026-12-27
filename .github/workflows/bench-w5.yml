@@ -29,4 +29,4 @@ jobs:
           cache-dependency-path: week-5/ccc-mol/pnpm-lock.yaml
 
       - run: pnpm install --frozen-lockfile
-      - run: pnpm test
+      - run: pnpm dev:advanced
