@@ -1,0 +1,109 @@
+Benchmarking...
+Mel: @melissa-s11n/odette
+Mol: @ckb-ccc/shell.mol
+
+Round: 1
+Number of runs: 10000
+Mel is faster: 9148 times
+Mol is faster: 852 times
+Median mel duration: 6,971 nanoseconds
+Median mol duration: 8,522 nanoseconds
+Average mel duration: 8,678.91 nanoseconds
+Average mol duration: 10,042.22 nanoseconds
+
+Round: 2
+Number of runs: 10000
+Mel is faster: 9605 times
+Mol is faster: 395 times
+Median mel duration: 6,453 nanoseconds
+Median mol duration: 8,096 nanoseconds
+Average mel duration: 6,952.76 nanoseconds
+Average mol duration: 8,545.83 nanoseconds
+
+Round: 3
+Number of runs: 10000
+Mel is faster: 9526 times
+Mol is faster: 474 times
+Median mel duration: 6,360 nanoseconds
+Median mol duration: 7,986 nanoseconds
+Average mel duration: 7,224.46 nanoseconds
+Average mol duration: 8,700.89 nanoseconds
+
+Round: 4
+Number of runs: 10000
+Mel is faster: 9665 times
+Mol is faster: 335 times
+Median mel duration: 6,154 nanoseconds
+Median mol duration: 7,726 nanoseconds
+Average mel duration: 6,789.11 nanoseconds
+Average mol duration: 8,328.53 nanoseconds
+
+Round: 5
+Number of runs: 10000
+Mel is faster: 9639 times
+Mol is faster: 361 times
+Median mel duration: 6,120 nanoseconds
+Median mol duration: 7,666 nanoseconds
+Average mel duration: 6,679.79 nanoseconds
+Average mol duration: 8,243.66 nanoseconds
+
+Round: 6
+Number of runs: 10000
+Mel is faster: 9653 times
+Mol is faster: 347 times
+Median mel duration: 6,128 nanoseconds
+Median mol duration: 7,659 nanoseconds
+Average mel duration: 6,629.33 nanoseconds
+Average mol duration: 8,088.76 nanoseconds
+
+Round: 7
+Number of runs: 10000
+Mel is faster: 9649 times
+Mol is faster: 351 times
+Median mel duration: 6,175 nanoseconds
+Median mol duration: 7,680 nanoseconds
+Average mel duration: 6,837.96 nanoseconds
+Average mol duration: 8,165.74 nanoseconds
+
+Round: 8
+Number of runs: 10000
+Mel is faster: 9631 times
+Mol is faster: 369 times
+Median mel duration: 6,187 nanoseconds
+Median mol duration: 7,737 nanoseconds
+Average mel duration: 6,793.21 nanoseconds
+Average mol duration: 8,327.19 nanoseconds
+
+Round: 9
+Number of runs: 10000
+Mel is faster: 9547 times
+Mol is faster: 453 times
+Median mel duration: 6,405 nanoseconds
+Median mol duration: 8,015 nanoseconds
+Average mel duration: 7,025.19 nanoseconds
+Average mol duration: 8,597.22 nanoseconds
+
+Round: 10
+Number of runs: 10000
+Mel is faster: 9580 times
+Mol is faster: 420 times
+Median mel duration: 6,478 nanoseconds
+Median mol duration: 8,062 nanoseconds
+Average mel duration: 7,178.78 nanoseconds
+Average mol duration: 8,714.30 nanoseconds
+
+Hero mel serialized: Uint8Array(52) [
+    1,  10,  11,  12,  13,  14,  15, 16, 34,  52,   1,
+    1,   0, 100, 100,  10,   1,  10, 11, 12,  13,  14,
+   15,  16,  17,  18,  10,  10,  10, 10, 10,  10,  10,
+   10,   1,   3,  18,   1,   4,  14, 15, 65, 114, 109,
+  111, 114,  76, 105, 103, 104, 116,  1
+]
+Hero mol serialized: Uint8Array(69) [
+  69,  0,  0,  0, 36,  0,   0,  0,  37, 0,  0, 0,
+  38,  0,  0,  0, 42,  0,   0,  0,  44, 0,  0, 0,
+  46,  0,  0,  0, 48,  0,   0,  0,  56, 0,  0, 0,
+   1,  1,  0,  0,  0,  0, 100,  0, 100, 0, 10, 0,
+  10, 10, 10, 10, 10, 10,  10, 10,  13, 0,  0, 0,
+   8,  0,  0,  0,  0,  0,   0,  0,   1
+]

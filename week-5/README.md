@@ -178,9 +178,10 @@
 
      Discovered that, "_CKB transactions have a maximum serialized size (~512 KB)_". This explains the ~500 KB limit when I experimented with [NFTs](../week-2/my-ccc-app/src/utils/nft.ts).
 
-3. Revisiting Molecule Serialization
+3. Revisited Molecule Serialization
    - [`@ckb-js-std/core::mol`](https://docs-new.nervos.org/docs/script/js/js-api-molecule#using-coremol)
-   - TODO: https://docs.nervos.org/docs/serialization/ccc-molecule
+   - [CCC's Molecule](https://docs.nervos.org/docs/serialization/ccc-molecule)
+     - [benchmark result](./ccc-mol/benchmark.txt)
 
 ## Blockers
 
@@ -246,7 +247,7 @@
 
       None gives me `ckt1qrejnmlar3r452tcg57gvq8patctcgy8acync0hxfnyka35ywafvkqgjth04dawrhtprh9f87s45yz66wd5s50fhqqhvzz3f` (`@ckb-ccc/connector-react`'s Recommended Address). However, I notice the following pattern from those addresses, `ckt1qrejnmlar3r452tcg57gvq8patctcgy8acync0hxfnyka35ywafvkq--th04dawrhtprh9f87s45yz66wd5s50fhqq------`:
       - they all start with `ckt1qrejnmlar3r452tcg57gvq8patctcgy8acync0hxfnyka35ywafvkq` (except the deprecated address format from the explorer)
-      - there's 2 varying characters _separator_, and then all 100-character addresses continue with `th04dawrhtprh9f87s45yz66wd5s50fhqq` (including `@ckb-ccc/connector-react`'s Recommended Address)
+      - there's 2 varying _separator_ characters, and then all 100-character addresses continue with `th04dawrhtprh9f87s45yz66wd5s50fhqq` (including `@ckb-ccc/connector-react`'s Recommended Address)
       - and they all end with 6 characters checksum
 
    Source code: [here](./15-omnilock-wallet/scripts/src/index.ts)
