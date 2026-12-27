@@ -9,21 +9,24 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: week-5/ccc-mol
     strategy:
       matrix:
         node-version: [22.x]
-    
+
     steps:
       - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v5
         with:
           version: 12
-      
+
       - uses: actions/setup-node@v5
         with:
           node-version: ${{ matrix.node-version }}
           cache: pnpm
-      
-      - run: cd ./week-5/ccc-mol
-      - run: pnpm i --frozen-lockfile
+          cache-dependency-path: week-5/ccc-mol/pnpm-lock.yaml
+
+      - run: pnpm install --frozen-lockfile
       - run: pnpm test
