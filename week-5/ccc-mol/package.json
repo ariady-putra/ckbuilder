@@ -15,6 +15,6 @@
   "dependencies": {
     "@ckb-ccc/core": "^1.25.1",
     "@ckb-ccc/shell": "^1.4.2",
-    "@melissa-s11n/odette": "^0.1.0"
+    "@melissa-s11n/odette": "^0.2.1"
   }
 }

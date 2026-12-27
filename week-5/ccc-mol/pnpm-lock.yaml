@@ -204,8 +204,8 @@ importers:
         specifier: ^1.4.2
         version: 1.4.2(typescript@7.1.2)
       '@melissa-s11n/odette':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.2.1
+        version: 0.2.1
 
 packages:
 
@@ -245,8 +245,8 @@ packages:
   '@joyid/common@0.2.2':
     resolution: {integrity: sha512-Sh9cBlbL+WgcKJ7jngELg5oY0qAO1trHm4iq1Ao0drWwi4biF8p3cb5mAEoO36UxXOy3CYSDbECWLGIP9lWNgg==}
 
-  '@melissa-s11n/odette@0.1.0':
-    resolution: {integrity: sha512-OVAk/B+EFVuit4H/OUlZ9IwFZ9GHbjsUon3gIioW5EG+SbEhoLFowuEpjtVn2cKf46X3NXoo2BD7xGvM6CYkGQ==}
+  '@melissa-s11n/odette@0.2.1':
+    resolution: {integrity: sha512-eHoBMLp0a5YBL0qhcgycrR82i6uFIWkpPaSRFoOkHVYVD4Mk+mhMh8ExPXBSrgOAzyCV84h+wg8wsbYxYiW7Kw==}
 
   '@nervosnetwork/ckb-sdk-utils@0.109.5':
     resolution: {integrity: sha512-Tx642hcJWbN8W3KzCIhIo49yzJ8LMqWopQCSBDKuRmwHesO/bvJqYojCVwfrOyROtFOPhgjyiGm5RXBuxm0KpQ==}
@@ -785,7 +785,7 @@ snapshots:
       - typescript
       - zod
 
-  '@melissa-s11n/odette@0.1.0': {}
+  '@melissa-s11n/odette@0.2.1': {}
 
   '@nervosnetwork/ckb-sdk-utils@0.109.5':
     dependencies:
