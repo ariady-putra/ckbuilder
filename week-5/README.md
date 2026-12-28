@@ -299,7 +299,7 @@
 
    The 2 uniform parts regardless of slight bech-32 differences between those addresses (`ckt1qrejnmlar3r452tcg57gvq8patctcgy8acync0hxfnyka35ywafvkq`--`th04dawrhtprh9f87s45yz66wd5s50fhqq`) reminds me of Cardano's payment-part and staking-part of an address, but I don't think this is the case for Nervos because there's no staking-part component in a CKB Address. It's just an interesting pattern I noticed.
 
-2. I'm going to try `@ckb-ccc/core`'s `mol` tomorrow.
+2. Use `@ckb-ccc/core`'s `mol`, it works: [demo](./ccc-mol/src/index.ts)
 
 ## On Progress
 
