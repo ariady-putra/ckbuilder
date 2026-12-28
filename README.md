@@ -5,21 +5,15 @@
 [![Rust](https://img.shields.io/badge/Rust-000000?logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
-A hands-on Builder Track documenting the journey from CKB fundamentals to smart contracts, dApps, token standards, and low-cost data serialization.
+A Builder Track repository documenting my weekly progress learning and developing on [Nervos CKB](https://docs.nervos.org/).
 
 ## About
 
-This repository is my hands-on Builder Track portfolio for learning and developing on [Nervos CKB](https://docs.nervos.org/). It brings together weekly reports, technical notes, exercise proofs, troubleshooting records, and working project experiments.
-
 The work spans the CKB Cell model, Rust and JavaScript scripts, local and testnet development, CCC-powered dApps, token and Spore flows, serialization, and CKB-VM performance. The [CCC dApp](https://ariady-ccc.web.app) demonstrates wallet connection, CKB transfers, tokens, and digital objects.
-
-<a href="https://ariady-ccc.web.app">
-  <img src="./week-2/my-ccc-app/src/assets/hero.png" alt="Preview of the CCC dApp" width="720">
-</a>
 
 ## Repository Contents
 
-- [`week-1/`](./week-1/) — [Weekly report](./week-1/README.md); CKB fundamentals, DevNet setup, and first contract experiments.
+- [`week-1/`](./week-1/) — CKB fundamentals, DevNet setup, and first contract experiments.
   - [`NOTES.md`](./week-1/NOTES.md) — Notes on the Cell model, CKByte, addresses, Nervos DAO, and core CKB concepts.
   - [`PROOF.md`](./week-1/PROOF.md) — Evidence of the CKB Academy transaction completed during Week 1.
   - [`hello-world/`](./week-1/hello-world/) — JavaScript contract project generated for CKB.
@@ -27,25 +21,25 @@ The work spans the CKB Cell model, Rust and JavaScript scripts, local and testne
   - [`first-script/`](./week-1/first-script/) — First CKB script example.
   - [`blockers/`](./week-1/blockers/) — Development issues and troubleshooting notes.
 
-- [`week-2/`](./week-2/) — [Weekly report](./week-2/README.md); hash lock scripting, basic CKB exercises, and CCC applications.
+- [`week-2/`](./week-2/) — Hash lock scripting, basic CKB exercises, and CCC applications.
   - [`08-hash-lock-script/`](./week-2/08-hash-lock-script/) — Hash lock contract and shell automation for project setup and debugging.
   - [`my-ccc-app/`](./week-2/my-ccc-app/) — CCC dApp covering CKB transfers, tokens, DOBs, and lock scripts.
   - [`blockers/`](./week-2/blockers/) — Screenshots and notes about Week 2 blockers.
   - [`assets/`](./week-2/assets/) — Screenshots, GIFs, and proof of completed exercises.
 
-- [`week-3/`](./week-3/) — [Weekly report](./week-3/README.md); script debugging, testing, and the Spore NFT protocol.
+- [`week-3/`](./week-3/) — Script debugging, testing, and the Spore NFT protocol.
   - [`09-buggy-lock-script/`](./week-3/09-buggy-lock-script/) — Buggy lock script used to practice debugging and testing methodology.
   - [`assets/`](./week-3/assets/) — Screenshots and proof of completed exercises.
   - [`fiber-node/`](./week-3/fiber-node/) — Configuration for a local Fiber node.
 
-- [`week-4/`](./week-4/) — [Weekly report](./week-4/README.md); Type scripts, Molecule serialization, and CKB-VM cycle analysis.
+- [`week-4/`](./week-4/) — Type scripts, Molecule serialization, and CKB-VM cycle analysis.
   - [`10-type-script-counter/`](./week-4/10-type-script-counter/) — Counter contract with secure arithmetic and improved error handling.
   - [`11-molecule-serialization/`](./week-4/11-molecule-serialization/) — Molecule and TypeScript serialization experiments.
   - [`12-ckb-vm-deep-dive/`](./week-4/12-ckb-vm-deep-dive/) — Rust compiler optimization and CKB-VM cycle-cost experiments.
   - [`data-encoding/`](./week-4/data-encoding/) — Compact coordinate-based data encoding experiments.
   - [`blockers/`](./week-4/blockers/) — Troubleshooting notes for transaction construction.
 
-- [`week-5/`](./week-5/) — [Weekly report](./week-5/README.md); Omnilock, composability, and serialization benchmarks.
+- [`week-5/`](./week-5/) — Omnilock, composability, and serialization benchmarks.
   - [`15-omnilock-wallet/`](./week-5/15-omnilock-wallet/) — Omnilock address and wallet experiments.
   - [`ccc-mol/`](./week-5/ccc-mol/) — CCC Molecule benchmarks and advanced examples.
   - [`core-mol/`](./week-5/core-mol/) — CKB JavaScript standard library Molecule experiments.
