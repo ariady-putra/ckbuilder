@@ -1,19 +1,40 @@
-# ckbuilder
+# CKBuilder
 
-A Builder Track repository documenting my weekly progress learning and developing on [Nervos CKB](https://docs.nervos.org/).
+[![Builder Track](https://img.shields.io/badge/Builder%20Track-Nervos%20CKB-ff4f00)](https://docs.nervos.org/)
+[![Benchmarks](https://github.com/ariady-putra/ckbuilder/actions/workflows/bench-w5.yml/badge.svg)](https://github.com/ariady-putra/ckbuilder/actions/workflows/bench-w5.yml)
+[![Rust](https://img.shields.io/badge/Rust-000000?logo=rust&logoColor=white)](https://www.rust-lang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
-## About
+A hands-on Builder Track documenting the journey from CKB fundamentals to smart contracts, dApps, token standards, and low-cost data serialization.
 
-This repository contains weekly reports, technical notes, proof of completed activities, troubleshooting records, and hands-on CKB contract projects. It focuses on the CKB Cell model, script development, local and testnet deployment, and dApp development with CCC.
+## Featured Work
 
-## Weekly Reports
+| Project | Highlights |
+| --- | --- |
+| [CCC dApp](./week-2/my-ccc-app/) | React wallet integration, CKB transfers, fungible tokens, Spore NFTs, and lock-script flows |
+| [Type Script counter](./week-4/10-type-script-counter/) | Secure Rust counter contract with creation, update, and destruction lifecycle tests |
+| [Molecule examples](./week-4/11-molecule-serialization/) | Molecule encoding experiments and reusable TypeScript helpers |
+| [CKB-VM deep dive](./week-4/12-ckb-vm-deep-dive/) | Rust optimization and cycle-cost experiments |
+| [Compact serialization](./week-4/data-encoding/) | Coordinate-based encoding with zero-copy, direct field lookup, and adaptive offsets |
+| [Omnilock research](./week-5/15-omnilock-wallet/) | Address construction experiments and Omnilock wallet investigation |
 
-- Week 1: [CKB fundamentals and first smart contract](./week-1/README.md)
-- Week 2: [Hash locks, dApps, and CCC](./week-2/README.md)
-- Week 3: [Script debugging and Spore NFTs](./week-3/README.md)
-- Week 4: [Type scripts, Molecule, and CKB-VM optimization](./week-4/README.md)
+[View the CCC dApp](https://ariady-ccc.web.app)
 
-## Repository Contents
+<a href="https://ariady-ccc.web.app">
+  <img src="./week-2/my-ccc-app/src/assets/hero.png" alt="Preview of the CCC dApp" width="720">
+</a>
+
+## Learning Journey
+
+| Week | Focus | Report |
+| --- | --- | --- |
+| 1 | CKB fundamentals, DevNet setup, and the first smart contract | [Week 1](./week-1/README.md) |
+| 2 | Hash locks, CCC transfers, tokens, DOBs, and dApps | [Week 2](./week-2/README.md) |
+| 3 | Script debugging, testing, and Spore NFTs | [Week 3](./week-3/README.md) |
+| 4 | Type scripts, Molecule serialization, and CKB-VM optimization | [Week 4](./week-4/README.md) |
+| 5 | Omnilock, token composability, Molecule implementations, and compact serialization | [Week 5](./week-5/README.md) |
+
+## Repository Structure
 
 - [`week-1/`](./week-1/) — CKB fundamentals, DevNet setup, and first contract experiments.
   - [`NOTES.md`](./week-1/NOTES.md) — Notes on the Cell model, CKByte, addresses, Nervos DAO, and core CKB concepts.
@@ -41,6 +62,12 @@ This repository contains weekly reports, technical notes, proof of completed act
   - [`data-encoding/`](./week-4/data-encoding/) — Compact coordinate-based data encoding experiments.
   - [`blockers/`](./week-4/blockers/) — Troubleshooting notes for transaction construction.
 
+- [`week-5/`](./week-5/) — Omnilock, composability, and serialization benchmarks.
+  - [`15-omnilock-wallet/`](./week-5/15-omnilock-wallet/) — Omnilock address and wallet experiments.
+  - [`ccc-mol/`](./week-5/ccc-mol/) — CCC Molecule benchmarks and advanced examples.
+  - [`core-mol/`](./week-5/core-mol/) — CKB JavaScript standard library Molecule experiments.
+  - [`blockers/`](./week-5/blockers/) — Research notes and known issues.
+
 ## Hands-on Topics
 
 - CKB Cell model and transaction structure
@@ -54,6 +81,27 @@ This repository contains weekly reports, technical notes, proof of completed act
 - Type script counter and creation/update/destruction lifecycle testing
 - Molecule serialization and compact data encoding
 - CKB-VM cycle-cost measurement and Rust optimization behavior
+- Omnilock universal lock-script research
+- Token standards and composability patterns
+- Benchmarks for JavaScript and Rust serialization implementations
+
+## Run a Project
+
+Each directory is an independent experiment. Use the project's local README and package configuration for exact dependencies and commands. For example:
+
+```bash
+# Run the CCC Molecule benchmarks
+cd week-5/ccc-mol
+pnpm install --frozen-lockfile
+pnpm dev:advanced
+
+# Run the CCC dApp locally
+cd ../../week-2/my-ccc-app
+pnpm install
+pnpm dev
+```
+
+Requirements vary by project, but the environment typically uses Node.js, pnpm, Rust, Cargo, CKB CLI/offCKB, and Docker.
 
 ## Technologies
 
