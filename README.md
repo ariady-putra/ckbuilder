@@ -1,17 +1,15 @@
-# ckbuilder
+# CKBuilder
+
+[![Builder Track](https://img.shields.io/badge/Builder%20Track-Nervos%20CKB-ff4f00)](https://docs.nervos.org/)
+[![Benchmarks](https://github.com/ariady-putra/ckbuilder/actions/workflows/bench-w5.yml/badge.svg)](https://github.com/ariady-putra/ckbuilder/actions/workflows/bench-w5.yml)
+[![Rust](https://img.shields.io/badge/Rust-000000?logo=rust&logoColor=white)](https://www.rust-lang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
 A Builder Track repository documenting my weekly progress learning and developing on [Nervos CKB](https://docs.nervos.org/).
 
 ## About
 
-This repository contains weekly reports, technical notes, proof of completed activities, troubleshooting records, and hands-on CKB contract projects. It focuses on the CKB Cell model, script development, local and testnet deployment, and dApp development with CCC.
-
-## Weekly Reports
-
-- Week 1: [CKB fundamentals and first smart contract](./week-1/README.md)
-- Week 2: [Hash locks, dApps, and CCC](./week-2/README.md)
-- Week 3: [Script debugging and Spore NFTs](./week-3/README.md)
-- Week 4: [Type scripts, Molecule, and CKB-VM optimization](./week-4/README.md)
+The work spans the CKB Cell model, Rust and JavaScript scripts, local and testnet development, CCC-powered dApps, token and Spore flows, serialization, and CKB-VM performance. The [CCC dApp](https://ariady-ccc.web.app) demonstrates wallet connection, CKB transfers, tokens, and digital objects.
 
 ## Repository Contents
 
@@ -41,6 +39,12 @@ This repository contains weekly reports, technical notes, proof of completed act
   - [`data-encoding/`](./week-4/data-encoding/) — Compact coordinate-based data encoding experiments.
   - [`blockers/`](./week-4/blockers/) — Troubleshooting notes for transaction construction.
 
+- [`week-5/`](./week-5/) — Omnilock, composability, and serialization benchmarks.
+  - [`15-omnilock-wallet/`](./week-5/15-omnilock-wallet/) — Omnilock address and wallet experiments.
+  - [`ccc-mol/`](./week-5/ccc-mol/) — CCC Molecule benchmarks and advanced examples.
+  - [`core-mol/`](./week-5/core-mol/) — CKB JavaScript standard library Molecule experiments.
+  - [`blockers/`](./week-5/blockers/) — Research notes and known issues.
+
 ## Hands-on Topics
 
 - CKB Cell model and transaction structure
@@ -54,6 +58,9 @@ This repository contains weekly reports, technical notes, proof of completed act
 - Type script counter and creation/update/destruction lifecycle testing
 - Molecule serialization and compact data encoding
 - CKB-VM cycle-cost measurement and Rust optimization behavior
+- Omnilock universal lock-script research
+- Token standards and composability patterns
+- Benchmarks for JavaScript and Rust serialization implementations
 
 ## Technologies
 
