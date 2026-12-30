@@ -36,7 +36,7 @@
 
        4. Use a dedicated user account
 
-          ```toml
+          ```bash
           # Do not run the node as root. Create a dedicated system user:
           useradd -r -s /bin/false ckb
           chown -R ckb:ckb /var/lib/ckb
