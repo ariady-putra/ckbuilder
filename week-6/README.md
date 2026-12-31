@@ -5,7 +5,7 @@
 
 ## Milestones
 
-1. Started ["Phase 4: Infrastructure"](https://website-sooty-chi-72.vercel.app/lessons)
+1. Finished ["Phase 4: Infrastructure"](https://website-sooty-chi-72.vercel.app/lessons)
    - Lesson 18: [CKB RPC Dashboard](./18-ckb-rpc-dashboard/)
      - [Complete RPC Method Reference](https://website-sooty-chi-72.vercel.app/lessons/18-rpc-dashboard) ([`RpcMethod`](./18-ckb-rpc-dashboard/src/rpc.ts))
    - Lesson 19: [Running a Full Node](https://website-sooty-chi-72.vercel.app/lessons/19-full-node-setup)
@@ -51,15 +51,12 @@
 
           Port 8115 (P2P) should be accessible from the internet for full peer connectivity
 
-   - TODO: Lesson 20: Light Client Application
+   - Lesson 20: [Light Client Application](./20-light-client-app/)
+     - [Setup Light Client](./20-light-client-app/light-client/)
+     - [`RpcMethod`](./20-light-client-app/src/rpc.ts)
+     - [Set script and Get cells](./20-light-client-app/src/index.ts)
 
-## Blockers
-
-1.
-
-## Solutions
-
-1.
+2. TODO: Design capstone-project's transaction flows!
 
 ## On Progress
 
