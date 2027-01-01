@@ -506,29 +506,33 @@ function runMel() {
   // ]
 
   const melStart = process.hrtime.bigint();
+  const attrsBuff = decode(encodedHero, 6);
+  const skillsBuff = decode(encodedHero, 7);
+  const skillCount = elementCount(skillsBuff);
   const skills = [];
-  for (let skill = 0; skill < elementCount(decode(encodedHero, 7)); skill++) {
+  for (let skill = 0; skill < skillCount; skill++) {
+    const fSkill = decode(skillsBuff, skill);
     skills.push({
-      type: toString(decode(encodedHero, 7, skill, 0)),  // O(3) time-complexity
-      value: toNumber(decode(encodedHero, 7, skill, 1)), // O(3) time-complexity
+      type: toString(decode(fSkill, 0)),
+      value: toNumber(decode(fSkill, 1)),
     });
   }
   const decodedHero = {
-    class: toNumber(decode(encodedHero, 0)),       // O(1) time-complexity
-    level: toNumber(decode(encodedHero, 1)),       // O(1) time-complexity
-    experiences: toNumber(decode(encodedHero, 2)), // O(1) time-complexity
-    hp: toNumber(decode(encodedHero, 3)),          // O(1) time-complexity
-    mp: toNumber(decode(encodedHero, 4)),          // O(1) time-complexity
-    baseDamage: toNumber(decode(encodedHero, 5)),  // O(1) time-complexity
+    class: toNumber(decode(encodedHero, 0)),
+    level: toNumber(decode(encodedHero, 1)),
+    experiences: toNumber(decode(encodedHero, 2)),
+    hp: toNumber(decode(encodedHero, 3)),
+    mp: toNumber(decode(encodedHero, 4)),
+    baseDamage: toNumber(decode(encodedHero, 5)),
     attrs: {
-      strength: toNumber(decode(encodedHero, 6, 0)),      // O(2) time-complexity
-      dexterity: toNumber(decode(encodedHero, 6, 1)),     // O(2) time-complexity
-      endurance: toNumber(decode(encodedHero, 6, 2)),     // O(2) time-complexity
-      speed: toNumber(decode(encodedHero, 6, 3)),         // O(2) time-complexity
-      intelligence: toNumber(decode(encodedHero, 6, 4)),  // O(2) time-complexity
-      wisdom: toNumber(decode(encodedHero, 6, 5)),        // O(2) time-complexity
-      perception: toNumber(decode(encodedHero, 6, 6)),    // O(2) time-complexity
-      concentration: toNumber(decode(encodedHero, 6, 7)), // O(2) time-complexity
+      strength: toNumber(decode(attrsBuff, 0)),
+      dexterity: toNumber(decode(attrsBuff, 1)),
+      endurance: toNumber(decode(attrsBuff, 2)),
+      speed: toNumber(decode(attrsBuff, 3)),
+      intelligence: toNumber(decode(attrsBuff, 4)),
+      wisdom: toNumber(decode(attrsBuff, 5)),
+      perception: toNumber(decode(attrsBuff, 6)),
+      concentration: toNumber(decode(attrsBuff, 7)),
     },
     skills,
   };
