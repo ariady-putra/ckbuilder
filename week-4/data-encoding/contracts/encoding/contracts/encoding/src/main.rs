@@ -39,15 +39,15 @@ pub fn program_entry() -> i8 {
     ckb_std::debug!("");
     let (cost_1, field_1) = estimate_cycle_costs(&|| decode(&args_raw_data, &[1]));
     if let Some(decoded_field_1) = field_1 {
-        let len = decoded_field_1.len().min(16);
-        let mut buf = [0u8; 16];
-        buf[..len].copy_from_slice(&decoded_field_1[..len]);
+        let (inflating_u128_cost, field_1_val) = estimate_cycle_costs(&|| {
+            let len = decoded_field_1.len().min(16);
+            let mut buf = [0u8; 16];
+            buf[..len].copy_from_slice(&decoded_field_1[..len]);
 
-        ckb_std::debug!(
-            "decoded_field_1: {:?}: {:?}",
-            decoded_field_1,
             u128::from_le_bytes(buf)
-        );
+        });
+        ckb_std::debug!("decoded_field_1: {:?}: {:?}", decoded_field_1, field_1_val);
+        ckb_std::debug!("inflating_u128_cost: {:?}", inflating_u128_cost);
     }
     ckb_std::debug!("estimated_cycles_cost: {cost_1}");
 
