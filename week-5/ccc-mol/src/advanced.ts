@@ -506,15 +506,15 @@ function runMel() {
   // ]
 
   const melStart = process.hrtime.bigint();
-  const attrsBuff = decode(encodedHero, 6);
-  const skillsBuff = decode(encodedHero, 7);
-  const skillCount = elementCount(skillsBuff);
+  const attrsCache = decode(encodedHero, 6); // cache attrs
+  const skillsCache = decode(encodedHero, 7); // cache skills
+  const skillCount = elementCount(skillsCache);
   const skills = [];
   for (let skill = 0; skill < skillCount; skill++) {
-    const fSkill = decode(skillsBuff, skill);
+    const skillCache = decode(skillsCache, skill); // cache skill
     skills.push({
-      type: toString(decode(fSkill, 0)),
-      value: toNumber(decode(fSkill, 1)),
+      type: toString(decode(skillCache, 0)),
+      value: toNumber(decode(skillCache, 1)),
     });
   }
   const decodedHero = {
@@ -525,14 +525,14 @@ function runMel() {
     mp: toNumber(decode(encodedHero, 4)),
     baseDamage: toNumber(decode(encodedHero, 5)),
     attrs: {
-      strength: toNumber(decode(attrsBuff, 0)),
-      dexterity: toNumber(decode(attrsBuff, 1)),
-      endurance: toNumber(decode(attrsBuff, 2)),
-      speed: toNumber(decode(attrsBuff, 3)),
-      intelligence: toNumber(decode(attrsBuff, 4)),
-      wisdom: toNumber(decode(attrsBuff, 5)),
-      perception: toNumber(decode(attrsBuff, 6)),
-      concentration: toNumber(decode(attrsBuff, 7)),
+      strength: toNumber(decode(attrsCache, 0)),
+      dexterity: toNumber(decode(attrsCache, 1)),
+      endurance: toNumber(decode(attrsCache, 2)),
+      speed: toNumber(decode(attrsCache, 3)),
+      intelligence: toNumber(decode(attrsCache, 4)),
+      wisdom: toNumber(decode(attrsCache, 5)),
+      perception: toNumber(decode(attrsCache, 6)),
+      concentration: toNumber(decode(attrsCache, 7)),
     },
     skills,
   };
